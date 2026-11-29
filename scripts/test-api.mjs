@@ -18,7 +18,7 @@ async function call(method, path, body, headers = {}) {
 }
 const good = (over = {}) => ({
   title: 'Three amber lights over the lake', story: 'Around 9pm I was on the porch and saw three amber lights hold still above the lake, then drift apart slowly and fade. It lasted about four minutes and made no sound at all.',
-  category: 'lights', eventDate: '2026-10-01', locationLabel: 'Austin, TX', displayName: 'nightwatcher', confirm18: true, agreeGuidelines: true, agreePublic: true,
+  category: 'lights', eventDate: '2026-10-01', locationLabel: 'Riverton', displayName: 'nightwatcher', confirm18: true, agreeGuidelines: true, agreePublic: true,
   turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX', ...over,
 });
 const submit = (over, ip = newIp()) => call('POST', '/api/submissions', good(over), { 'CF-Connecting-IP': ip });
@@ -37,7 +37,7 @@ r = await submit({ story: 'too short' }); ok('rejects too-short story', r.status
 r = await submit({ eventDate: '2999-01-01' }); ok('rejects future date', r.status === 400);
 r = await submit({ story: good().story + ' Call me on 214-555-0199 if you saw it too.' }); ok('rejects phone number in story', r.status === 400, JSON.stringify(r.data));
 r = await submit({ story: good().story + ' Email me at someone@example.com please.' }); ok('rejects email in story', r.status === 400);
-r = await submit({ locationLabel: '1234 Oak Ridge Blvd, Dallas' }); ok('rejects street address as location', r.status === 400);
+r = await submit({ locationLabel: '1234 Oak Ridge Blvd, Riverton' }); ok('rejects street address as location', r.status === 400);
 r = await submit({ story: good().story + ' It was at 32.78155, -96.79812 exactly.' }); ok('rejects precise coordinates in story', r.status === 400);
 r = await submit({ story: good().story + ' See https://a.example/x and https://b.example/y' }); ok('rejects >1 link', r.status === 400);
 r = await call('POST', '/api/submissions', good(), { Origin: 'https://evil.example', 'CF-Connecting-IP': newIp() }); ok('blocks cross-origin POST', r.status === 403);
@@ -49,6 +49,9 @@ const ip = newIp();
 r = await submit({ title: '<b>Bright</b> light <script>alert(1)</script>', story: '<img src=x onerror=alert(1)> ' + good().story + ' <script>steal()</script>', lat: 32.78155, lon: -96.79812, contactEmail: 'private@example.com' }, ip);
 ok('valid submission accepted as pending', r.status === 201 && r.data.status === 'pending', JSON.stringify(r.data));
 const id = r.data.id;
+const CODE_RE = /^[A-HJ-NP-Z2-9]{5}(-[A-HJ-NP-Z2-9]{5}){3}$/;
+ok('response includes a one-time delete code (XXXXX-XXXXX-XXXXX-XXXXX)', CODE_RE.test(r.data.deleteCode || ''), r.data.deleteCode);
+const myCode = r.data.deleteCode;
 
 r = await call('GET', '/api/experiences'); ok('public list hides pending', r.status === 200 && !r.data.items.some((i) => i.id === id));
 
@@ -57,9 +60,10 @@ const mine = r.data.items.find((i) => i.id === id);
 ok('admin sees pending submission', !!mine);
 ok('HTML stripped from title', mine && !/[<>]/.test(mine.title) && /Bright/.test(mine.title), mine && mine.title);
 ok('HTML/script stripped from story', mine && !/<|onerror|script/i.test(mine.story.replace(/\bdescribe\b/g, '')) || (mine && !/<[a-z]/i.test(mine.story)), mine && mine.story.slice(0, 80));
-ok('coordinates snapped to the 0.1° (~11 km) grid', mine && mine.lat_cell === 32.8 && mine.lon_cell === -96.8, mine && `${mine.lat_cell},${mine.lon_cell}`);
+ok('coordinates snapped to the 0.25° (~25 km) grid', mine && mine.lat_cell === 32.75 && mine.lon_cell === -96.75, mine && `${mine.lat_cell},${mine.lon_cell}`);
 ok('raw coordinates not stored anywhere in row', mine && !JSON.stringify(mine).includes('32.78155') && !JSON.stringify(mine).includes('96.79812'));
 ok('private email stored for moderators only', mine && mine.contact_email === 'private@example.com');
+ok('delete code / its hash never returned by admin API', mine && !JSON.stringify(mine).includes(myCode) && !('delete_code_hash' in mine));
 
 // --- moderation
 r = await call('POST', `/api/admin/submissions/${id}`, { action: 'approve', note: 'ok' }); ok('admin approves', r.status === 200);
@@ -93,6 +97,29 @@ r = await call('POST', `/api/admin/submissions/${id}`, { action: 'reject' }); ok
 r = await call('POST', `/api/admin/submissions/${id}`, { action: 'delete' }); ok('admin hard-deletes', r.status === 200);
 r = await call('GET', '/api/admin/submissions?status=all'); ok('deleted row is gone (reports cascade)', !r.data.items.some((i) => i.id === id));
 r = await call('POST', '/api/admin/submissions/' + id, { action: 'explode' }); ok('unknown admin action rejected', r.status === 400 || r.status === 404);
+
+// --- member deletion with the one-time code
+const dIp = newIp();
+r = await submit({ title: 'Delete-me pending post' }, dIp);
+const delCode = r.data.deleteCode;
+const delId = r.data.id;
+r = await call('POST', '/api/delete', { code: 'not-a-code' }, { 'CF-Connecting-IP': newIp() }); ok('delete: malformed code rejected (400)', r.status === 400);
+r = await call('POST', '/api/delete', { code: 'ABCDE-FGHJK-LMNPQ-RSTUV' }, { 'CF-Connecting-IP': newIp() }); ok('delete: well-formed but wrong code is 404', r.status === 404);
+r = await call('GET', '/api/admin/submissions?status=pending'); ok('delete: pending post exists before deletion', r.data.items.some((i) => i.id === delId));
+r = await call('POST', '/api/delete', { code: delCode.toLowerCase().replace(/-/g, ' ') }, { 'CF-Connecting-IP': newIp() }); ok('delete: correct code (any case/spacing) deletes the post', r.status === 200, JSON.stringify(r.data));
+r = await call('GET', '/api/admin/submissions?status=all'); ok('delete: post is really gone from the database', !r.data.items.some((i) => i.id === delId));
+r = await call('POST', '/api/delete', { code: delCode }, { 'CF-Connecting-IP': newIp() }); ok('delete: code cannot be reused (404)', r.status === 404);
+// approved post removed by its author
+r = await submit({ title: 'Delete-me approved post' }, newIp()); const aId = r.data.id, aCode = r.data.deleteCode;
+await call('POST', `/api/admin/submissions/${aId}`, { action: 'approve' });
+r = await call('GET', '/api/experiences?q=Delete-me'); ok('delete: approved post is public before deletion', r.data.items.some((i) => i.id === aId));
+await call('POST', '/api/delete', { code: aCode }, { 'CF-Connecting-IP': newIp() });
+r = await call('GET', '/api/experiences?q=Delete-me'); ok('delete: approved post disappears from public list', !r.data.items.some((i) => i.id === aId));
+const guessIp = newIp(); const gc = [];
+for (let i = 0; i < 10; i++) gc.push((await call('POST', '/api/delete', { code: 'ABCDE-FGHJK-LMNPQ-RSTUV' }, { 'CF-Connecting-IP': guessIp })).status);
+ok('delete: guessing is rate limited (8/hour then 429)', gc.slice(8).every((c) => c === 429) && gc.slice(0, 8).every((c) => c === 404), gc.join(','));
+r = await call('POST', '/api/delete', { code: delCode }, { Origin: 'https://evil.example', 'CF-Connecting-IP': newIp() }); ok('delete: cross-origin blocked', r.status === 403);
+r = await call('POST', '/api/submissions', good({ website: 'x' }), { 'CF-Connecting-IP': newIp() }); ok('honeypot response also carries a code (indistinguishable from real)', CODE_RE.test(r.data.deleteCode || ''));
 
 // --- rate limiting
 const rl = newIp();

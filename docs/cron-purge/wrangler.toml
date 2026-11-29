@@ -1,0 +1,12 @@
+# OPTIONAL daily purge Worker (see docs/COMMUNITY_PLAN.md section 5). Not deployed by default.
+name = "psykter-purge"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["17 3 * * *"]            # 03:17 UTC daily
+
+[[d1_databases]]
+binding = "DB"
+database_name = "psykter-community"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"   # same database as the Pages project

@@ -202,8 +202,8 @@ python -c "import requests, bs4, pandas; print('✅ Ready for Eko7 research!')"
 ### Environment Variables (Optional)
 ```bash
 # Add to ~/.zshrc
-export PYTHONPATH="$PYTHONPATH:/Users/richarddiaz/ideaprojects/Psykters Nebula"
-export EKO7_DATA_DIR="/Users/richarddiaz/ideaprojects/Psykters Nebula/data"
+export PYTHONPATH="$PYTHONPATH:/path/to/Psykters Nebula"
+export EKO7_DATA_DIR="/path/to/Psykters Nebula/data"
 ```
 
 ## 📱 IDE-Specific Instructions
@@ -223,7 +223,7 @@ export EKO7_DATA_DIR="/Users/richarddiaz/ideaprojects/Psykters Nebula/data"
 ### For Jupyter Lab Direct
 ```bash
 # Navigate to project
-cd "/Users/richarddiaz/ideaprojects/Psykters Nebula"
+cd "/path/to/Psykters Nebula"
 
 # Activate environment
 source eko7_env/bin/activate

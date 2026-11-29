@@ -34,9 +34,9 @@ Browser ──► Cloudflare Pages (static HTML/CSS/JS, free & unlimited)
 
 ## 3. Data model (`migrations/0001_community.sql`)
 
-- **experiences**: `id`, `status` (`pending` default → `approved` / `rejected` / `flagged`), `title`, `story`, `event_date`, `category` (`lights|craft|encounter|other`), `location_label` (free text, city level), `lat_cell`/`lon_cell` (0.1° grid, ~11 km, never raw), `display_name` (optional handle), `contact_email` (optional, **private**), `consent_version`, `published_at`, `moderated_at`, `moderator_note`.
-- **reports**: `experience_id`, `reason`, `details`, `reporter_hash` (daily-rotating salted hash, used only to de-duplicate), `status` (`open|actioned|dismissed`). Unique per (experience, reporter_hash).
-- **rate_limits**: salted-hash counters with expiry, cleaned opportunistically.
+- **experiences**: `id`, `status` (`pending` default → `approved` / `rejected` / `flagged`), `title`, `story`, `event_date`, `category` (`lights|craft|encounter|other`), `location_label` (free text, city level), `lat_cell`/`lon_cell` (0.25° grid, about 25-28 km, never raw), `display_name` (optional handle), `contact_email` (optional, **private**), `delete_code_hash` (SHA-256 of the member's one-time delete code; the code itself is never stored), `consent_version`, `published_at`, `moderated_at`, `moderator_note`.
+- **reports**: `experience_id`, `reason`, `details`, `reporter_hash` (daily-rotating salted hash, used only to de-duplicate; set to NULL after 30 days), `status` (`open|actioned|dismissed`). Unique per (experience, reporter_hash).
+- **rate_limits**: salted-hash counters with expiry (hours to a day), purged opportunistically. **maintenance**: remembers when the purge last ran.
 - No IP addresses, user agents or exact coordinates are stored anywhere.
 
 ## 4. Privacy and safety choices
@@ -44,7 +44,7 @@ Browser ──► Cloudflare Pages (static HTML/CSS/JS, free & unlimited)
 | Risk | Choice |
 |---|---|
 | Bots / spam | Turnstile verified server-side before any DB work; hidden honeypot field; ≤3 submissions/hour and ≤6/day per visitor hash; ≤1 link, no emails/phones in text |
-| Doxxing / precise location | Text is scanned: emails, phone numbers, street addresses and 3-decimal coordinates are **rejected**. Optional "use my approximate location" rounds to 0.1° **on the device**, and the server snaps again, then discards the raw value. Only a place label + a grid cell are kept |
+| Doxxing / precise location | Text is scanned: emails, phone numbers, street addresses and 3-decimal coordinates are **rejected**. Optional "use my approximate location" rounds to 0.25° (about 25 km) **on the device**, and the server snaps again, then discards the raw value. Only a place label + a grid cell are kept |
 | IP privacy | Raw IP is never stored. `sha256(scope + UTC-date + HASH_SALT + ip)`: changes every day, can't be reversed without the secret. Visitor IP is not forwarded to Turnstile |
 | XSS / injection | HTML tags stripped server-side; every page renders user text with `textContent` (no `innerHTML` with data); strict CSP (no inline scripts/styles) on all rebuilt pages; D1 queries are parameterised; LIKE wildcards escaped |
 | CSRF on moderation | JSON-only + same-origin `Origin` check on all POSTs; Access cookie alone can't be abused by a cross-site form |
@@ -57,15 +57,25 @@ Browser ──► Cloudflare Pages (static HTML/CSS/JS, free & unlimited)
 ## 5. Moderation workflow
 
 1. Submission arrives as **pending** (nothing public).
-2. Richard opens `https://psykter.net/admin` (Cloudflare Access login), reviews **Pending**.
+2. The owner opens `https://psykter.net/admin` (Cloudflare Access login), reviews **Pending**.
 3. **Approve** → appears in `/experiences` (cached ≤60 s in browsers). **Decline** keeps it privately (delete after ~90 days per the draft privacy policy, or **Delete forever** now).
 4. Reader reports show under **Open reports** / **Flagged**. **Restore (approve)** or **Unpublish**.
 5. Takedown requests by email (`findme@psykter.net`): find the post in Approved → Unpublish or Delete forever.
 Daily effort estimate at low volume: a few minutes. Optional later: an email/Telegram ping via a Worker when something is pending.
 
-## 6. Cloudflare setup (what Richard has to approve and do)
+### Privacy defaults (compliance pass)
+- **Pre-moderation and 18+** stay on: every post is `pending` until approved; the 18+ checkbox is server-enforced.
+- **Location**: 0.25° grid (about 25-28 km, tighter at high latitudes). Constants: `functions/_lib/privacy.js` (`GRID_DEG`/`GRID_STEPS`) and the `* 4` rounding in `js/share.js`. Existing 0.1° data does not exist yet (nothing deployed).
+- **IPs**: raw IPs are never written to the database or logs by our code. The only things derived from an IP are `sha256(scope | UTC-date | HASH_SALT | ip)` keys in `rate_limits` (expire within about a day, deleted by the purge) and `reports.reporter_hash` (set to NULL after 30 days). Because the date is in the hash, values can't be linked across days. The visitor IP is not forwarded to Turnstile. (Cloudflare itself still sees IPs as the host; that is covered in `/privacy`.) `scripts/test-purge.mjs` asserts no dotted-quad IP exists in any table.
+- **Retention**: declined/unpublished posts are deleted 90 days after the decision; resolved reports 90 days after resolution; visitor hashes 30 days (report hashes) or about 1 day (rate limits). Posts a member deletes (delete code) or the moderator deletes are removed **immediately** (hard delete; stricter than 90 days). Approved posts stay until deleted. Pending posts are not auto-deleted (decision below).
+- **How the purge runs** (Pages Functions have no cron): `functions/_lib/purge.js` runs (a) every time the moderator loads `/admin` (forced), and (b) on about 10% of submissions, at most once an hour (`maintenance.last_purge`). If nobody visits, nothing is purged, which is acceptable at low volume but means deletion can lag.
+- **Optional Cron Worker alternative**: `docs/cron-purge/` contains a ready-made daily Worker (same SQL, `crons = ["17 3 * * *"]`, same D1 binding). Deploying it creates a new Worker (`wrangler deploy` from that folder), so it needs approval. If you adopt it you can remove the opportunistic calls.
+- **Member deletion**: after a successful submission the browser shows a one-time code (`XXXXX-XXXXX-XXXXX-XXXXX`, 100 bits). Only its SHA-256 hash is stored. `/delete` calls `POST /api/delete {code}`, which hard-deletes the post and its reports (8 attempts per hour per visitor hash). **Email-based requests**: anyone who lost the code emails `findme@psykter.net` with the title/handle/date; the moderator confirms a detail only the author would know, then uses `/admin` → Approved/Pending/Declined → **Delete forever**.
+- **Personal identifiers of the site owner were removed** site-wide: real-name bylines → "By Psykter"; the story that named a real city was renamed *The Buried Craft, 1890* (file `templates/the-buried-craft-1890.html`, old URL redirects); city/state references and local file paths removed; a fictional character that shared the owner's surname was renamed. Git history still contains the old author names/emails (see decisions).
 
-Nothing below has been done. Each step creates/changes something in Richard's Cloudflare account, so each needs a go-ahead. All of it is **free tier** and only touches the **psykters-nebula** Pages project / psykter.net.
+## 6. Cloudflare setup (what the owner has to approve and do)
+
+Nothing below has been done. Each step creates/changes something in the owner's Cloudflare account, so each needs a go-ahead. All of it is **free tier** and only touches the **psykters-nebula** Pages project / psykter.net.
 
 1. **Create the D1 database**
    ```bash
@@ -76,7 +86,7 @@ Nothing below has been done. Each step creates/changes something in Richard's Cl
    npx wrangler d1 migrations apply psykter-community --remote
    ```
 2. **Create a Turnstile widget** (Dashboard → Turnstile → Add widget): name `psykter.net`, hostname `psykter.net` (add `www.psykter.net` if you fix the 522), mode *Managed*. Copy the **site key** into `wrangler.toml` (`TURNSTILE_SITE_KEY`) and keep the **secret key** for step 4.
-3. **Create a Zero Trust (Access) application**: Zero Trust → Access → Applications → *Self-hosted*. Domain `psykter.net`, paths `admin` (and `/admin/*`) and `api/admin/*`. Policy *Allow*, include **only Richard's email** (one-time PIN login is fine and free for ≤50 users). Copy the **Application Audience (AUD) tag** and the **team domain** (`<team>.cloudflareaccess.com`) into `wrangler.toml` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`).
+3. **Create a Zero Trust (Access) application**: Zero Trust → Access → Applications → *Self-hosted*. Domain `psykter.net`, paths `admin` (and `/admin/*`) and `api/admin/*`. Policy *Allow*, include **only the owner's email** (one-time PIN login is fine and free for ≤50 users). Copy the **Application Audience (AUD) tag** and the **team domain** (`<team>.cloudflareaccess.com`) into `wrangler.toml` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`).
 4. **Set secrets** on the Pages project (Dashboard → Pages → psykters-nebula → Settings → Variables and Secrets, *Production*, type *Secret*), or `npx wrangler pages secret put NAME --project-name psykters-nebula`:
    - `TURNSTILE_SECRET_KEY` = the Turnstile secret
    - `HASH_SALT` = `openssl rand -hex 32` (never reuse the local one)
@@ -125,14 +135,14 @@ So **$0/month** until roughly 50k+ page views/day. If the Workers 100k/day cap i
 7. **Newsletter/RSS** of newly approved accounts; "share" cards for X.
 8. **Language**: Spanish version of the share form and guidelines.
 
-## 10. Open decisions for Richard
+## 10. Open decisions for the owner
 
 1. **Age limit**: set to **18+** (safest). 13+ would need COPPA/GDPR-K work: parental-consent rules, different moderation. Not recommended.
-2. **Location fuzz size**: 0.1° ≈ 11 km. Larger (0.25° ≈ 28 km) is safer in rural areas; smaller is more useful for patterns. Single constant in `functions/_lib/privacy.js` (+ the `* 10` rounding in `js/share.js`).
+2. **Location fuzz size**: now 0.25° (about 25-28 km), per the owner's request. Single constant in `functions/_lib/privacy.js` (+ the `* 4` rounding in `js/share.js`).
 3. **Auto-publish vs pre-moderation**: built as pre-moderation for everything (recommended).
-4. **Author name** appears as "By R. Diaz" on some legacy story pages, and the Orbwatch field note says "San Antonio". Left untouched; consider whether that fits the faceless brand.
+4. **Git history**: commits in the public repo carry the owner's real name and a personal email address (54 commits). Removing that needs a history rewrite + force-push (destructive; changes every commit id) and still would not remove forks/caches, so it was **not done**. A cheaper step is to switch GitHub's "Keep my email private" and set a new commit identity going forward. Also the fiction still contains the ship name "Lone Star Voyager" (not a place; left).
 5. **About page**: confirm dropping the old lore sections and the city/alias.
 6. **Contact address** for DMCA/removal: `findme@psykter.net` (placeholder per brief).
-7. **Retention**: draft says declined posts are deleted after ~90 days. That is manual today (a scheduled cleanup Worker is easy to add).
+7. **Retention of pending posts**: declined posts are purged after 90 days automatically, but posts left *pending* forever are not. Suggest auto-deleting unreviewed posts after e.g. 180 days; say the word and it's one SQL line.
 8. **Moving static files into `public/`** (then Pages output dir = `public`) would stop dev files (`migrations/`, `wrangler.toml`) being served; the repo is public anyway so there are no secrets, and this needs a Pages setting change, so it was not done.
 9. Whether to keep **Eko7** (it still works; it calls Wikipedia from the visitor's browser).

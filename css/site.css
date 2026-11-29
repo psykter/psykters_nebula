@@ -290,3 +290,7 @@ footer.psn-footer a.psn-inline { display: inline; }
 .lb-title { font-size: 1.5rem; margin-top: 1rem; }
 .prose-wrap > * + * { margin-top: 1rem; }
 body.psn .wrap > .grid:not(.c2):not(.c3) { gap: 1.1rem; }
+
+.codebox { margin: 1.25rem 0; }
+.codebox .code { font: 700 1.6rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; color: #fff; background: rgba(0,0,0,.35); border: 1px dashed rgba(251,191,36,.7); border-radius: 12px; padding: .9rem 1rem; margin: .8rem 0; overflow-wrap: anywhere; user-select: all; }
+.codeinput { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }

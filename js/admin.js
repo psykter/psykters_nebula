@@ -61,6 +61,8 @@
       if (d.counts) ['pending', 'flagged', 'approved', 'rejected'].forEach(function (s) {
         var n = document.getElementById('n-' + s); if (n) n.textContent = '(' + (d.counts[s] || 0) + ')';
       });
+      var pg = d.purged ? d.purged.posts_deleted + d.purged.reports_deleted : 0;
+      if (pg) flash('info', 'Retention clean-up removed ' + d.purged.posts_deleted + ' expired post(s) and ' + d.purged.reports_deleted + ' resolved report(s).');
       if (!d.items.length) items.appendChild(PSN.el('div', { class: 'card empty', text: 'Nothing here. 🎉' }));
       d.items.forEach(function (it) { items.appendChild(tab === 'reports' ? reportCard(it) : submissionCard(it)); });
     }).catch(function (e) { flash('err', e.message); });

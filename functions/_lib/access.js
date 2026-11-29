@@ -1,6 +1,6 @@
 // Cloudflare Access gate for moderation routes.
 //
-// Layer 1 is the Access *application* (policy: only Richard's email). Layer 2 is this module:
+// Layer 1 is the Access *application* (policy: only the moderator's email). Layer 2 is this module:
 // the Functions independently verify the signed Cf-Access-Jwt-Assertion header, so a mis-scoped
 // Access app or a request that bypasses it still gets a 403 (fail closed).
 

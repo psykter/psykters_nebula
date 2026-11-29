@@ -4,58 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy policy · Psykter's Space</title>
-  <meta name="description" content="What Psykter's Space collects when you share an experience, why, and how to have it removed." />
+  <meta name="description" content="What Psykter's Space collects, why, how long it is kept, and your rights." />
   <meta property="og:site_name" content="Psykter's Space" />
   <meta property="og:title" content="Privacy policy · Psykter's Space" />
-  <meta property="og:description" content="What Psykter's Space collects when you share an experience, why, and how to have it removed." />
+  <meta property="og:description" content="What Psykter's Space collects, why, how long it is kept, and your rights." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://psykter.net/privacy" />
   <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy policy · Psykter's Space" />
-  <meta name="twitter:description" content="What Psykter's Space collects when you share an experience, why, and how to have it removed." />
+  <meta name="twitter:description" content="What Psykter's Space collects, why, how long it is kept, and your rights." />
   <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
   <meta name="theme-color" content="#04050d" />
   <link rel="icon" href="assets/profile-dark-800.png" />
-  <link rel="stylesheet" href="css/site.css?v=4" />
+  <link rel="stylesheet" href="css/site.css?v=5" />
 </head>
 <body class="psn">
 <div class="psn-sky" aria-hidden="true"></div>
-<script src="js/navbar.js?v=4"></script>
+<script src="js/navbar.js?v=5"></script>
 
 <main class="wrap narrow page-top prose">
   <p class="eyebrow">Community</p>
   <h1 class="title">Privacy policy</h1>
   <p class="muted">Last updated: [date]</p>
   <div class="draft-banner"><strong>Draft, not legal advice.</strong> This text was drafted to get the site started. Have a qualified lawyer review it before you rely on it or publish it. Placeholders are marked [like this].</div>
-  <p>Short version: you don't need an account, we collect as little as we can, we blur locations, and we never publish your email.</p>
-  <h2>What you give us</h2>
+  <p><strong>The short version:</strong> there are no accounts. We collect only what you type into the share form, we blur locations to about 25 km, we never store your IP address or exact position, we don't sell or share your information, and you can delete your post yourself at any time.</p>
+
+  <h2>1. Who we are</h2>
+  <p>Psykter's Space (psykter.net) is operated by [operator name or entity, and mailing address if required where you live]. Contact for any privacy question or request: <a href="mailto:findme@psykter.net">findme@psykter.net</a>.</p>
+
+  <h2>2. What we collect, why, and for how long</h2>
   <ul>
-    <li><strong>Your account:</strong> title, story, category, and optionally a date, a place label, and a handle. If approved, <em>these are published publicly</em>, so don't include anything you want to keep private.</li>
-    <li><strong>Optional contact email:</strong> stored privately and visible only to the site moderator. Never published, sold or shared. Used only to follow up about your submission.</li>
-    <li><strong>Approximate location:</strong> if you tap "use my approximate location", your browser rounds it to about 10 km before sending, and our server snaps it to a grid cell. We never store your exact position.</li>
+    <li><strong>Your submission</strong> (title, story, category, optional date, optional place label such as a city, optional handle). <em>Why:</em> to review it and, if approved, publish it in the community archive. <em>Public:</em> yes, once approved, exactly as published, so do not include anything you want private. <em>Kept:</em> until you or a moderator delete it. If we decline or unpublish it, it is permanently deleted <strong>90 days</strong> after that decision.</li>
+    <li><strong>Optional private contact email.</strong> <em>Why:</em> only to follow up about your submission. <em>Public:</em> never. Only the site moderator can see it. <em>Kept:</em> deleted together with the post.</li>
+    <li><strong>Approximate location (optional).</strong> If you tap "use my approximate location", your browser rounds it to a 0.25° grid (about 25 km) before it is sent, and our server snaps it to the same grid again. We store only that grid cell, never your exact position, and we do not display it. Street addresses and precise coordinates typed into your text are rejected. <em>Kept:</em> with the post.</li>
+    <li><strong>Delete code.</strong> After you submit we show you a one-time private code. We store only a one-way hash of it, so we cannot see or recover it. <em>Why:</em> so you can delete your own post. <em>Kept:</em> with the post.</li>
+    <li><strong>Consent record.</strong> The date and the version of the guidelines/terms you agreed to, stored with the post, to show you confirmed you are 18+ and agreed to publication.</li>
+    <li><strong>Visitor hash (abuse and spam prevention).</strong> To apply rate limits and stop duplicate reports, we compute a one-way hash of your IP address mixed with a secret value and the current date. The raw IP address is <strong>never stored</strong>. Because the date is part of the hash, it changes every day and cannot be used to follow you from one day to the next. Rate-limit counters are deleted within about a day, and the hash kept on a report is cleared after <strong>30 days</strong>.</li>
+    <li><strong>Reports.</strong> If you report a post we store the reason, any details you type, and the visitor hash described above. Resolved reports are deleted <strong>90 days</strong> after they are resolved.</li>
+    <li><strong>Technical data handled by Cloudflare.</strong> The site runs on Cloudflare, which processes requests (including your IP address) to deliver pages, block attacks and keep standard security logs under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>. We don't have access to your raw IP address in our own database.</li>
   </ul>
-  <h2>What we handle automatically</h2>
+
+  <h2>3. What we do not do</h2>
   <ul>
-    <li><strong>IP address:</strong> used briefly to apply rate limits and block abuse. We do not store it. We keep a one-way, salted hash that changes daily, so it cannot be used to follow you from one day to the next, and we delete the counters shortly after.</li>
-    <li><strong>Human check:</strong> the form uses Cloudflare Turnstile to stop bots. Cloudflare may process technical signals from your browser under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its privacy policy</a>.</li>
-    <li><strong>Hosting:</strong> the site is served by Cloudflare, which keeps standard server logs and security analytics.</li>
-    <li><strong>Reports:</strong> when you report an account we store your reason and an anonymous daily hash to prevent duplicates.</li>
+    <li>We do <strong>not sell</strong> your personal information, and we do not share it with third parties for advertising or cross-context behavioural advertising.</li>
+    <li>No accounts, advertising, analytics or profiling. We do not build a profile of you.</li>
+    <li>No third-party fonts, trackers or social-media widgets. Fonts are served from this site.</li>
+    <li>No personal data from anyone under 18 (see section 8).</li>
   </ul>
-  <h2>Cookies and tracking</h2>
-  <p>The site does not set advertising or tracking cookies. [Update this section if analytics are ever added.] Fonts are served from this site, not a third party.</p>
-  <h2>Who can see what</h2>
+
+  <h2>4. Cookies and similar technologies</h2>
+  <p>We set no advertising, analytics or tracking cookies. The only third-party technology on the sharing form is <strong>Cloudflare Turnstile</strong>, a bot check that may use a cookie or similar browser storage for the challenge itself. The moderator's login uses a Cloudflare Access cookie that visitors never receive. If you use the optional "Eko7" chat, the words you type may be sent from your browser to Wikipedia's public search API to look up an answer; we do not receive or store them. [Update this section if analytics are ever added.]</p>
+
+  <h2>5. Who can see what</h2>
   <ul>
-    <li>Public: approved accounts, exactly as published.</li>
-    <li>Moderator only: pending and declined submissions, contact emails, moderation notes.</li>
-    <li>Nobody: raw IP addresses and exact coordinates, which are not kept.</li>
+    <li><strong>Everyone:</strong> approved posts, exactly as published.</li>
+    <li><strong>Moderator only:</strong> pending and declined posts, contact emails, location grid cells, moderation notes, reports.</li>
+    <li><strong>Nobody (not stored):</strong> raw IP addresses, exact coordinates, delete codes.</li>
   </ul>
-  <h2>Keeping and removing</h2>
-  <p>Declined submissions are kept for up to [90 days] and then deleted. Published accounts remain until you or a moderator remove them. Email <a href="mailto:findme@psykter.net">findme@psykter.net</a> with the title of your account (and the handle you used) and we will remove it, including any private contact email. You can also ask what we hold about you, or for a correction, the same way.</p>
-  <h2>Children</h2>
-  <p>This community is for adults (18+). We do not knowingly collect information from anyone under 18 and will delete it if we find it.</p>
-  <h2>Changes and contact</h2>
-  <p>We'll update this page if anything changes. Questions: <a href="mailto:findme@psykter.net">findme@psykter.net</a>. [Add the operator's legal name and mailing address if required where you live.]</p>
+
+  <h2>6. Your rights and choices</h2>
+  <p>Whoever you are and wherever you live, you can ask us to <strong>delete</strong> your post, <strong>correct</strong> it, or tell you what we hold about it. If you live somewhere with privacy law such as the GDPR/UK GDPR or California's CCPA/CPRA, this includes the rights to know/access, correct, delete, restrict or object, withdraw consent at any time (withdrawing does not affect earlier lawful use), receive a copy of your data, and not be discriminated against for using these rights. You may also complain to your local data-protection authority.</p>
+  <ul>
+    <li><strong>Fastest:</strong> use the private delete code you were shown on submission at <a href="/delete">psykter.net/delete</a>. It permanently deletes the post immediately.</li>
+    <li><strong>By email:</strong> write to <a href="mailto:findme@psykter.net">findme@psykter.net</a> with the post title (and handle, approximate date and place if you gave them). Because there are no accounts, we may ask a question only the author would know before we act. We aim to respond within 30 days [confirm period for your jurisdiction].</li>
+  </ul>
+
+  <h2>7. Legal bases (where GDPR-style rules apply)</h2>
+  <p>Your consent (the checkboxes on the form) for storing and publishing what you submit. Our legitimate interest in keeping the site secure and free of spam and abuse for the visitor hash and rate limits. Legal obligations such as responding to lawful requests and copyright notices.</p>
+
+  <h2>8. Children</h2>
+  <p>This community is for people <strong>18 and over</strong>. We do not knowingly collect personal information from anyone under 18, and the form requires an 18+ confirmation. This follows the spirit of COPPA, which concerns children under 13, and applies a stricter limit. If we learn that someone under 18 has submitted a post, we will delete it. Parents who believe their child has used the form can email <a href="mailto:findme@psykter.net">findme@psykter.net</a>.</p>
+
+  <h2>9. Retention summary</h2>
+  <ul>
+    <li>Approved posts: until deleted by you (delete code) or a moderator.</li>
+    <li>Declined or unpublished posts: permanently deleted 90 days after the decision. Deleted by you or a moderator: removed immediately.</li>
+    <li>Resolved reports: deleted 90 days after resolution.</li>
+    <li>Visitor hashes: rate-limit counters within about a day; report hashes cleared after 30 days.</li>
+    <li>Clean-up runs automatically as the site is used, so removal can lag by a short while. Backups at Cloudflare, if any, follow Cloudflare's own schedule.</li>
+  </ul>
+
+  <h2>10. Security and transfers</h2>
+  <p>We use HTTPS, parameterised queries, bot protection, rate limits and a login-protected moderation page. No system is perfectly secure. Cloudflare serves the site from many countries and stores the database in a Cloudflare data centre [region], so your information may be processed outside your country.</p>
+
+  <h2>11. Changes and contact</h2>
+  <p>If this policy changes, we'll update this page and the date above. Questions or requests: <a href="mailto:findme@psykter.net">findme@psykter.net</a>.</p>
 </main>
 </body>
 </html>

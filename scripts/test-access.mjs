@@ -16,7 +16,7 @@ async function mint(payload, { key = privateKey, alg = 'RS256', kid = 'k1' } = {
   return `${h}.${p}.${sig}`;
 }
 const now = Math.floor(Date.now() / 1000);
-const base = { aud: [AUD], iss: `https://${TEAM}`, exp: now + 300, email: 'richard@example.com' };
+const base = { aud: [AUD], iss: `https://${TEAM}`, exp: now + 300, email: 'moderator@example.com' };
 const env = { ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD };
 let fail = 0;
 const t = async (name, token, expectOk) => {

@@ -1,5 +1,5 @@
 // Psykter's Space — shared site chrome: navigation, footer, Eko7 launcher.
-// Include right after <body>:  <script src="js/navbar.js?v=4"></script>
+// Include right after <body>:  <script src="js/navbar.js?v=5"></script>
 // (or ../js/navbar.js from a subfolder). Renders the SAME menu + footer on every page;
 // edit this file to change them everywhere. Bump the ?v= number in every page when it changes
 // (the live site otherwise caches the old copy — see _headers).
@@ -34,7 +34,7 @@
   if (!document.querySelector('link[href*="css/site.css"]')) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = ROOT + 'css/site.css?v=4';
+    l.href = ROOT + 'css/site.css?v=5';
     document.head.appendChild(l);
   }
 
@@ -71,7 +71,7 @@
       + '<p>From the cosmos to your imagination. A quiet corner of the internet for people who look up, and for what looks back.</p>'
       + '<p>Contact: <a class="psn-inline" href="mailto:findme@psykter.net">findme@psykter.net</a></p></div>'
       + '<div><h4>Explore</h4>' + a(LINKS[1]) + a(LINKS[2]) + a(LINKS[3]) + a(LINKS[4]) + a(LINKS[5]) + '</div>'
-      + '<div><h4>Community</h4><a href="' + ROOT + 'share">Share your experience</a><a href="' + ROOT + 'guidelines">Community guidelines</a><a href="' + ROOT + 'privacy">Privacy</a><a href="' + ROOT + 'terms">Terms of use</a></div>'
+      + '<div><h4>Community</h4><a href="' + ROOT + 'share">Share your experience</a><a href="' + ROOT + 'guidelines">Community guidelines</a><a href="' + ROOT + 'delete">Delete my post</a><a href="' + ROOT + 'privacy">Privacy</a><a href="' + ROOT + 'terms">Terms of use</a></div>'
       + '<div><h4>Follow</h4><a href="' + YT + '" target="_blank" rel="noopener">YouTube · PSYKTER\'S SPACE</a><a href="' + X + '" target="_blank" rel="noopener">X · @AlienPsykter</a></div>'
       + '</div>'
       + '<div class="psn-f-base">© Psykter\'s Space. Accounts shared by community members are personal, unverified accounts, not facts or endorsements. 18+ only.</div>'
@@ -109,7 +109,7 @@
     });
     if (typeof window.openEko7Chat !== 'function') {
       var s = document.createElement('script');
-      s.src = ROOT + 'js/eko7-chat.js?v=4';
+      s.src = ROOT + 'js/eko7-chat.js?v=5';
       document.body.appendChild(s);
     }
   }

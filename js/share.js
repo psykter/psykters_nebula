@@ -5,7 +5,7 @@
   var statusBox = document.getElementById('status');
   var submit = document.getElementById('submit');
   var tsToken = null, tsWidget = null;
-  var geo = null; // {lat, lon} already rounded to 0.1° on this device
+  var geo = null; // {lat, lon} already rounded to 0.25° (~25 km) on this device
 
   // Live character counters.
   [['story', 'story-count', 5000], ['title', 'title-count', 120]].forEach(function (t) {
@@ -22,15 +22,15 @@
     statusBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // Optional approximate location. We round to 0.1° (~11 km) BEFORE it leaves the device; the server
+  // Optional approximate location. We round to 0.25° (about 25 km) BEFORE it leaves the device; the server
   // snaps again to a grid cell and never stores the raw value.
   document.getElementById('geo-btn').addEventListener('click', function () {
     var note = document.getElementById('geo-note');
     if (!navigator.geolocation) { note.textContent = 'Location is not available in this browser. Type a city instead.'; return; }
     note.textContent = 'Asking your browser…';
     navigator.geolocation.getCurrentPosition(function (p) {
-      geo = { lat: Math.round(p.coords.latitude * 10) / 10, lon: Math.round(p.coords.longitude * 10) / 10 };
-      note.textContent = 'Saved a blurred area (about 10 km wide). Your exact position was not sent.';
+      geo = { lat: Math.round(p.coords.latitude * 4) / 4, lon: Math.round(p.coords.longitude * 4) / 4 };
+      note.textContent = 'Saved a blurred area (about 25 km wide). Your exact position was not sent.';
     }, function () {
       note.textContent = 'Could not get your location. That is fine, just type a city instead.';
     }, { maximumAge: 600000, timeout: 10000 });
@@ -60,6 +60,12 @@
     submit.disabled = true;
   });
 
+  var copyBtn = document.getElementById('copy-code');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var code = document.getElementById('delete-code').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { copyBtn.textContent = 'Copied'; }, function () { copyBtn.textContent = 'Select and copy it'; });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     statusBox.hidden = true;
@@ -84,8 +90,10 @@
     if (geo) { payload.lat = geo.lat; payload.lon = geo.lon; }
     submit.disabled = true; submit.textContent = 'Sending…';
     PSN.api('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function () {
+      .then(function (d) {
         form.hidden = true;
+        // Shown once; only a hash of it is stored on the server.
+        document.getElementById('delete-code').textContent = d.deleteCode || '';
         document.getElementById('thanks').hidden = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       })
