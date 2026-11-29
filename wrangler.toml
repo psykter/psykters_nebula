@@ -7,7 +7,7 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "psykter-community"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"      # from `wrangler d1 create psykter-community`
+database_id = "185bf48a-de3d-458f-bc65-776184755951"      # from `wrangler d1 create psykter-community`
 migrations_dir = "migrations"
 
 # Non-secret variables (override per environment in the dashboard if you prefer).
