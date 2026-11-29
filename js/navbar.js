@@ -1,5 +1,5 @@
-// Psykter's Space — shared site chrome: navigation, footer, Eko7 launcher.
-// Include right after <body>:  <script src="js/navbar.js?v=5"></script>
+// Psykter · Community Hub — shared site chrome: navigation, footer, Eko7 launcher.
+// Include right after <body>:  <script src="js/navbar.js?v=6"></script>
 // (or ../js/navbar.js from a subfolder). Renders the SAME menu + footer on every page;
 // edit this file to change them everywhere. Bump the ?v= number in every page when it changes
 // (the live site otherwise caches the old copy — see _headers).
@@ -15,14 +15,13 @@
   var LINKS = [
     { label: 'Home',        path: '' },
     { label: 'Experiences', path: 'experiences' },
-    { label: 'Orbwatch',    path: 'orbwatch' },
     { label: 'Stories',     path: 'stories' },
     { label: 'Gallery',     path: 'gallery' },
     { label: 'About',       path: 'about' }
   ];
   var CTA = { label: 'Share yours', path: 'share' };
 
-  var YT = 'https://www.youtube.com/@ir9721';
+  var YT = 'https://www.youtube.com/@psy1369';
   var X = 'https://x.com/AlienPsykter';
 
   // Current page key, e.g. "experiences" for /experiences or /experiences.html; "" for home.
@@ -34,7 +33,7 @@
   if (!document.querySelector('link[href*="css/site.css"]')) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = ROOT + 'css/site.css?v=5';
+    l.href = ROOT + 'css/site.css?v=6';
     document.head.appendChild(l);
   }
 
@@ -56,7 +55,7 @@
     mobile += a(CTA, 'psn-cta', true);
     return '<nav id="navbar" class="psn-nav" aria-label="Main">'
       + '<div class="psn-inner">'
-      + '<a href="' + ROOT + '" class="psn-brand"><img src="' + ROOT + 'assets/profile-dark-800.png" alt="" /><span>Psykter\'s Space</span></a>'
+      + '<a href="' + ROOT + '" class="psn-brand"><img src="' + ROOT + 'assets/profile-dark-800.png" alt="" /><span>Psykter<small> · Community Hub</small></span></a>'
       + '<div class="psn-links">' + desktop + '</div>'
       + '<button type="button" data-psn="menu" class="psn-burger" aria-label="Menu" aria-controls="mobile-menu">☰</button>'
       + '</div>'
@@ -64,17 +63,22 @@
       + '</nav>';
   }
 
+  function familyRow() {
+    return '<div class="psn-f-family">Part of Psykter: <a href="https://psykter.us" rel="noopener">Field Station (psykter.us)</a> · <a href="https://psykter.net" rel="noopener">Community Hub (psykter.net)</a> · <a href="https://psykter.space" rel="noopener">BRIDGE (psykter.space)</a>.</div>';
+  }
+
   function buildFooter() {
     return '<footer class="psn-footer">'
       + '<div class="psn-f-inner">'
-      + '<div><div class="psn-f-brand">Psykter\'s Space</div>'
+      + '<div><div class="psn-f-brand">Psykter · Community Hub</div>'
       + '<p>From the cosmos to your imagination. A quiet corner of the internet for people who look up, and for what looks back.</p>'
       + '<p>Contact: <a class="psn-inline" href="mailto:findme@psykter.net">findme@psykter.net</a></p></div>'
-      + '<div><h4>Explore</h4>' + a(LINKS[1]) + a(LINKS[2]) + a(LINKS[3]) + a(LINKS[4]) + a(LINKS[5]) + '</div>'
+      + '<div><h4>Explore</h4>' + a(LINKS[1]) + a(LINKS[2]) + a(LINKS[3]) + a(LINKS[4]) + '</div>'
       + '<div><h4>Community</h4><a href="' + ROOT + 'share">Share your experience</a><a href="' + ROOT + 'guidelines">Community guidelines</a><a href="' + ROOT + 'delete">Delete my post</a><a href="' + ROOT + 'privacy">Privacy</a><a href="' + ROOT + 'terms">Terms of use</a></div>'
-      + '<div><h4>Follow</h4><a href="' + YT + '" target="_blank" rel="noopener">YouTube · PSYKTER\'S SPACE</a><a href="' + X + '" target="_blank" rel="noopener">X · @AlienPsykter</a></div>'
+      + '<div><h4>Follow</h4><a href="' + YT + '" target="_blank" rel="noopener">YouTube · @psy1369</a><a href="' + X + '" target="_blank" rel="noopener">X · @AlienPsykter</a></div>'
       + '</div>'
-      + '<div class="psn-f-base">© Psykter\'s Space. Accounts shared by community members are personal, unverified accounts, not facts or endorsements. 18+ only.</div>'
+      + familyRow()
+      + '<div class="psn-f-base">© Psykter. Accounts shared by community members are personal, unverified accounts, not facts or endorsements. 18+ only.</div>'
       + '</footer>';
   }
 
@@ -109,7 +113,7 @@
     });
     if (typeof window.openEko7Chat !== 'function') {
       var s = document.createElement('script');
-      s.src = ROOT + 'js/eko7-chat.js?v=5';
+      s.src = ROOT + 'js/eko7-chat.js?v=6';
       document.body.appendChild(s);
     }
   }
@@ -128,6 +132,8 @@
   function ready() {
     // Footer: only if the page does not already ship its own <footer>.
     if (!document.querySelector('footer')) document.body.insertAdjacentHTML('beforeend', buildFooter());
+    // Pages with their own minimal footer (e.g. the arcade game) still get the family row.
+    else if (!document.querySelector('.psn-f-family')) document.body.insertAdjacentHTML('beforeend', '<div class="psn-f-standalone">' + familyRow() + '</div>');
     ensureEko7();
   }
 

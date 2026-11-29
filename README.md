@@ -1,4 +1,4 @@
-# Psykter's Space (psykter.net)
+# Psykter · Community Hub (psykter.net)
 
 > **2026 redesign: community first.** The site is now built around a moderated, anonymous-friendly
 > community for UFO/UAP experiences: **/share** (submit), **/experiences** (public archive),

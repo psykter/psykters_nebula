@@ -1,4 +1,4 @@
-# Psykter's Space (psykter.net): Cloudflare Pages + Functions + D1.
+# Psykter Community Hub (psykter.net): Cloudflare Pages + Functions + D1.
 # No secrets live here. Secrets are set on the Pages project (wrangler pages secret put ...).
 # NOTE: because this file has pages_build_output_dir, Cloudflare treats it as the source of truth for
 # bindings and plain variables; the dashboard can no longer edit those. Secrets are still managed

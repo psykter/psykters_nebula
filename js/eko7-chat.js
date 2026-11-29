@@ -194,8 +194,8 @@ function getBasicKnowledge(query) {
     return {
       results: [{
         title: "Orbwatch",
-        snippet: "Orbwatch is the current field journal on Psykter's Space. It logs lights that notice you: orbs that pace a car, split into a smaller light, and change when filmed. Send a sighting to findme@psykter.net.",
-        link: "orbwatch.html"
+        snippet: "Orbwatch is the field log at the Psykter Field Station (psykter.us). It logs lights that notice you: orbs that pace a car, split into a smaller light, and change when filmed. Log a sighting at psykter.us/living-log; for a personal account, use the Share page here.",
+        link: "https://psykter.us/field-log"
       }]
     };
   }
