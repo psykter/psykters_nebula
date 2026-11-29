@@ -1,4 +1,4 @@
-/* Psykter's Space — design system (2026 redesign).
+/* Psykter Community Hub — design system (2026 redesign).
    Chrome rules (.psn-*) are global so legacy story pages get the new nav/footer.
    Everything else is scoped to body.psn so legacy Tailwind pages are not affected. */
 
@@ -37,6 +37,8 @@
 #navbar .psn-brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; flex-shrink: 0; }
 #navbar .psn-brand img { width: 2rem; height: 2rem; border-radius: 9999px; object-fit: cover; }
 #navbar .psn-brand span { font-weight: 700; color: #fff; letter-spacing: .01em; }
+#navbar .psn-brand span small { font-weight: 500; font-size: .8em; color: var(--muted); }
+@media (max-width: 340px) { #navbar .psn-brand span small { display: none; } }
 #navbar .psn-links { display: flex; align-items: center; gap: 1.1rem; font-size: .9rem; }
 #navbar .psn-links a { color: #b9c1e4; text-decoration: none; transition: color .15s; padding: .25rem 0; }
 #navbar .psn-links a:hover { color: var(--cyan); }
@@ -62,6 +64,12 @@ footer.psn-footer a { color: #b9c1e4; text-decoration: none; display: block; pad
 footer.psn-footer a:hover { color: var(--cyan); }
 footer.psn-footer p { margin: 0 0 .6rem; font-size: .9rem; line-height: 1.55; }
 footer.psn-footer .psn-f-brand { color: #fff; font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+footer.psn-footer .psn-f-family { max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem 0; border-top: 1px solid rgba(255, 255, 255, .06); font-size: .88rem; line-height: 1.8; }
+.psn-f-standalone { position: relative; z-index: 1; background: rgba(4, 5, 13, .85); color: #9aa3c7; font-family: var(--font); }
+.psn-f-standalone .psn-f-family { text-align: center; padding: 1rem 1.25rem 1.2rem; font-size: .88rem; line-height: 1.8; }
+.psn-f-standalone .psn-f-family a { color: #d6dcf5; text-decoration: underline; text-underline-offset: 3px; }
+footer.psn-footer .psn-f-family a { display: inline; padding: 0; font-size: inherit; color: #d6dcf5; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
+footer.psn-footer .psn-f-family a:hover { color: var(--cyan); }
 footer.psn-footer .psn-f-base { max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; border-top: 1px solid rgba(255, 255, 255, .06); font-size: .8rem; }
 @media (max-width: 800px) { footer.psn-footer .psn-f-inner { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { footer.psn-footer .psn-f-inner { grid-template-columns: 1fr; } }
@@ -294,3 +302,7 @@ body.psn .wrap > .grid:not(.c2):not(.c3) { gap: 1.1rem; }
 .codebox { margin: 1.25rem 0; }
 .codebox .code { font: 700 1.6rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; color: #fff; background: rgba(0,0,0,.35); border: 1px dashed rgba(251,191,36,.7); border-radius: 12px; padding: .9rem 1rem; margin: .8rem 0; overflow-wrap: anywhere; user-select: all; }
 .codeinput { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+.fs-callout { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1.25rem; padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(120, 220, 255, .06); }
+.fs-callout a { font-weight: 600; }
+@media (max-width: 800px) { footer.psn-footer .psn-f-base { padding-bottom: 5rem; } }

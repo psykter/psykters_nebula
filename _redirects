@@ -5,3 +5,7 @@
 /crew.html       /stories      301
 /templates/san-antonio-1890        /templates/the-buried-craft-1890  301
 /templates/san-antonio-1890.html   /templates/the-buried-craft-1890  301
+
+# Orbwatch moved to the Field Station
+/orbwatch        https://psykter.us/field-log  301
+/orbwatch.html   https://psykter.us/field-log  301
