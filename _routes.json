@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/*", "/admin", "/admin/*"],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": ["/css/*", "/js/*", "/assets/*", "/play/*", "/docs/*", "/migrations/*", "/scripts/*"]
 }

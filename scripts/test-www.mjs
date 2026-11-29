@@ -1,0 +1,13 @@
+import { onRequest } from '../functions/_middleware.js';
+let fails = 0;
+const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
+const run = (u) => onRequest({ request: new Request(u), next: async () => new Response('next', { status: 200 }) });
+let r = await run('https://www.psykter.net/experiences?x=1&y=2');
+ok(r.status === 301 && r.headers.get('location') === 'https://psykter.net/experiences?x=1&y=2', 'www -> apex keeps path+query');
+r = await run('http://www.psykter.net/');
+ok(r.status === 301 && r.headers.get('location') === 'https://psykter.net/', 'www http root -> https apex');
+r = await run('https://psykter.net/share');
+ok(r.status === 200, 'apex passes through');
+r = await run('https://psykters-nebula.pages.dev/share');
+ok(r.status === 200, 'pages.dev passes through');
+process.exit(fails ? 1 : 0);
