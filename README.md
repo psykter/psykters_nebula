@@ -9,7 +9,7 @@
 > ```bash
 > cp .dev.vars.example .dev.vars
 > npx wrangler d1 migrations apply psykter-community --local
-> npx wrangler pages dev . --port 8788 --d1 DB=REPLACE_WITH_D1_DATABASE_ID
+> npx wrangler pages dev . --port 8788 --d1 DB=local-dev
 > node scripts/test-api.mjs      # API end-to-end checks (server must be running)
 > node scripts/test-access.mjs   # Cloudflare Access JWT verifier unit test
 > ```

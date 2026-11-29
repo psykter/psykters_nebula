@@ -1,7 +1,7 @@
 // End-to-end API check against a running `wrangler pages dev` (uses Turnstile TEST keys + ADMIN_DEV_BYPASS).
 //   1) cp .dev.vars.example .dev.vars
 //   2) npx wrangler d1 migrations apply psykter-community --local
-//   3) npx wrangler pages dev . --port 8788 --d1 DB=REPLACE_WITH_D1_DATABASE_ID
+//   3) npx wrangler pages dev . --port 8788 --d1 DB=local-dev
 //   4) node scripts/test-api.mjs
 const BASE = process.env.BASE || 'http://localhost:8788';
 let pass = 0, fail = 0;
