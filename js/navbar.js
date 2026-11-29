@@ -1,5 +1,5 @@
 // Psykter · Community Hub — shared site chrome: navigation, footer, Eko7 launcher.
-// Include right after <body>:  <script src="js/navbar.js?v=7"></script>
+// Include right after <body>:  <script src="js/navbar.js?v=8"></script>
 // (or ../js/navbar.js from a subfolder). Renders the SAME menu + footer on every page;
 // edit this file to change them everywhere. Bump the ?v= number in every page when it changes
 // (the live site otherwise caches the old copy — see _headers).
@@ -33,7 +33,7 @@
   if (!document.querySelector('link[href*="css/site.css"]')) {
     var l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = ROOT + 'css/site.css?v=7';
+    l.href = ROOT + 'css/site.css?v=8';
     document.head.appendChild(l);
   }
 
@@ -64,7 +64,7 @@
   }
 
   function familyRow() {
-    return '<div class="psn-f-family">Part of Psykter: <a href="https://psykter.us" rel="noopener">Field Station (psykter.us)</a> · <a href="https://psykter.net" rel="noopener">Community Hub (psykter.net)</a> · <a href="https://psykter.space" rel="noopener">BRIDGE (psykter.space)</a>.</div>';
+    return '<div class="psn-f-family">Part of Psykter: <a href="https://psykter.us" rel="noopener">Field Station (psykter.us)</a> · <a href="https://psykter.net" rel="noopener">Community Hub (psykter.net)</a> · <a href="https://psykter.space" rel="noopener">BRIDGE (psykter.space)</a> · <a href="https://psykters.space" rel="noopener">EKO7 Console (psykters.space)</a></div>';
   }
 
   function buildFooter() {
@@ -113,7 +113,7 @@
     });
     if (typeof window.openEko7Chat !== 'function') {
       var s = document.createElement('script');
-      s.src = ROOT + 'js/eko7-chat.js?v=7';
+      s.src = ROOT + 'js/eko7-chat.js?v=8';
       document.body.appendChild(s);
     }
   }

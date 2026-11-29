@@ -306,3 +306,5 @@ body.psn .wrap > .grid:not(.c2):not(.c3) { gap: 1.1rem; }
 .fs-callout { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1.25rem; padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(120, 220, 255, .06); }
 .fs-callout a { font-weight: 600; }
 @media (max-width: 800px) { footer.psn-footer .psn-f-base { padding-bottom: 5rem; } }
+/* family row: keep each name+domain together so it wraps between items, not inside them */
+.psn-f-family a { white-space: nowrap; }
