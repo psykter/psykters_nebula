@@ -19,6 +19,8 @@ sql(ins('aaaaaaaaaaaaaaa1', 'rejected', 100));
 sql(ins('aaaaaaaaaaaaaaa2', 'rejected', 10));
 sql(ins('aaaaaaaaaaaaaaa3', 'approved', 200));
 sql(ins('aaaaaaaaaaaaaaa4', 'approved', 5));
+sql(ins('aaaaaaaaaaaaaaa5', 'pending', 200)); // never reviewed, older than 180 days: purge
+sql(ins('aaaaaaaaaaaaaaa6', 'pending', 100)); // never reviewed, younger than 180 days: keep
 sql(`INSERT INTO reports (experience_id,reason,reporter_hash,status,created_at,resolved_at) VALUES ('aaaaaaaaaaaaaaa3','spam','deadbeef1','dismissed','${iso(120)}','${iso(100)}')`);
 sql(`INSERT INTO reports (experience_id,reason,reporter_hash,status,created_at,resolved_at) VALUES ('aaaaaaaaaaaaaaa3','spam','deadbeef2','dismissed','${iso(20)}','${iso(10)}')`);
 sql(`INSERT INTO reports (experience_id,reason,reporter_hash,status,created_at) VALUES ('aaaaaaaaaaaaaaa4','spam','deadbeef3','open','${iso(40)}')`);
@@ -30,6 +32,8 @@ ok('admin load runs the purge', res.status === 200 && d.purged && typeof d.purge
 const ids = sql("SELECT id FROM experiences WHERE id LIKE 'aaaaaaaaaaaaaaa%'").map((r) => r.id).sort();
 ok('declined post older than 90 days is purged', !ids.includes('aaaaaaaaaaaaaaa1'), ids.join());
 ok('declined post younger than 90 days is kept', ids.includes('aaaaaaaaaaaaaaa2'));
+ok('pending post never reviewed after 180 days is purged', !ids.includes('aaaaaaaaaaaaaaa5'), ids.join());
+ok('pending post younger than 180 days is kept', ids.includes('aaaaaaaaaaaaaaa6'));
 ok('approved posts are never purged by age', ids.includes('aaaaaaaaaaaaaaa3') && ids.includes('aaaaaaaaaaaaaaa4'));
 const reps = sql("SELECT reporter_hash, status, created_at FROM reports WHERE experience_id LIKE 'aaaaaaaaaaaaaaa%'");
 ok('resolved report older than 90 days is purged', !reps.some((r) => r.reporter_hash === 'deadbeef1'));
