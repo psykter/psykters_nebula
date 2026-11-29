@@ -119,7 +119,7 @@ So **$0/month** until roughly 50k+ page views/day. If the Workers 100k/day cap i
 ## 8. Redesign: what changed
 
 - **New look**: dark deep-space theme with a CSS starfield and drifting "orbs", Space Grotesk (self-hosted), gradient cyan→violet accent, big readable type, cards, mobile-first nav with a persistent **"Share yours"** button.
-- **New structure**: Home · Experiences · Orbwatch · Stories · Gallery · About (+ Share button). Footer carries Guidelines, Privacy, Terms, YouTube **@psy1369**, X **@AlienPsykter**, `findme@psykter.net`.
+- **New structure**: Home · Experiences · Orbwatch · Stories · Gallery · About (+ Share button). Footer carries Guidelines, Privacy, Terms, YouTube **@Psykter-mu2tp**, X **@AlienPsykter**, `findme@psykter.net`.
 - **Removed**: `/missions` (fake "mission activity" stats and role-play) and `/crew` (a link hub) → both 301 to `/experiences` and `/stories`. The Alien Invasion Defense game moved onto Stories. The YouTube-clone profile header on the old home page, the animated JS starfield, the Tailwind CDN dependency on rebuilt pages, the old About "journey/Zentials/Ask Psykter/Nebula Project" interactive sections (condensed to a short About).
 - **Kept as-is**: all 7 story pages, Orbwatch text, the gallery images, Eko7 (rebuilt without Tailwind; user text is now rendered safely), the arcade game.
 - **Privacy/brand**: the old About page named a city and a human alias; the new About keeps the faceless "being, not a person" framing and omits them (**please confirm**).
