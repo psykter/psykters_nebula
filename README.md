@@ -1,3 +1,25 @@
+# Psykter's Space (psykter.net)
+
+> **2026 redesign: community first.** The site is now built around a moderated, anonymous-friendly
+> community for UFO/UAP experiences: **/share** (submit), **/experiences** (public archive),
+> **/admin** (moderation, behind Cloudflare Access). It is static HTML/CSS/JS plus Cloudflare Pages
+> Functions + D1. See `docs/COMMUNITY_PLAN.md` for architecture, privacy choices and the
+> Cloudflare setup checklist. Local development:
+>
+> ```bash
+> cp .dev.vars.example .dev.vars
+> npx wrangler d1 migrations apply psykter-community --local
+> npx wrangler pages dev . --port 8788 --d1 DB=REPLACE_WITH_D1_DATABASE_ID
+> node scripts/test-api.mjs      # API end-to-end checks (server must be running)
+> node scripts/test-access.mjs   # Cloudflare Access JWT verifier unit test
+> ```
+>
+> Layout: `css/site.css` (design system), `js/navbar.js` (shared nav + footer + Eko7; bump `?v=` on
+> every page when you change it), `js/community.js|share.js|experiences.js|admin.js|home.js|gallery.js`,
+> `functions/` (API + Access gate), `migrations/` (D1 schema), `scripts/` (tests).
+
+---
+
 # Psykters Nebula - Project Build Progress
 
 ## 🌌 Project Overview

@@ -3,261 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Psykter's Space · Orbwatch</title>
-  <meta name="description" content="Psykter's Space. Orbwatch is the field journal of lights that notice you — orbs that pace, split, and change when filmed." />
+  <title>Psykter's Space · Share what you saw in the sky</title>
+  <meta name="description" content="A private, moderated community for UFO and UAP experiences. Share what you witnessed, read what others have seen. No account needed. From the cosmos to your imagination." />
   <meta property="og:site_name" content="Psykter's Space" />
-  <meta property="og:title" content="Psykter's Space · Orbwatch" />
-  <meta property="og:description" content="Lights that notice you. A field journal from Psykter's Space." />
+  <meta property="og:title" content="Psykter's Space · Share what you saw in the sky" />
+  <meta property="og:description" content="A private, moderated community for UFO and UAP experiences. Share what you witnessed, read what others have seen. No account needed. From the cosmos to your imagination." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://psykter.net/" />
   <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Psykter's Space · Orbwatch" />
-  <meta name="twitter:description" content="Lights that notice you. A field journal from Psykter's Space." />
+  <meta name="twitter:title" content="Psykter's Space · Share what you saw in the sky" />
+  <meta name="twitter:description" content="A private, moderated community for UFO and UAP experiences. Share what you witnessed, read what others have seen. No account needed. From the cosmos to your imagination." />
   <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
   <link rel="icon" href="assets/profile-dark-800.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --bg: #0f0f0f;
-      --muted: #aaa;
-      --text: #f1f1f1;
-      --accent: #8cebe6;
-      --line: #3f3f3f;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-    }
-    .banner-wrap { width: 100%; max-width: 1280px; margin: 0 auto; }
-    .banner { width: 100%; height: auto; display: block; aspect-ratio: 2560 / 1440; object-fit: cover; }
-    .channel { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
-    .identity {
-      display: flex;
-      gap: 24px;
-      align-items: flex-end;
-      margin-top: -48px;
-      position: relative;
-      z-index: 2;
-    }
-    .avatar {
-      width: 136px; height: 136px; border-radius: 50%;
-      border: 4px solid var(--bg); object-fit: cover; background: #000; flex-shrink: 0;
-    }
-    .meta h1 { font-size: 32px; font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: 0.01em; }
-    .handle { color: var(--muted); margin-top: 4px; font-size: 14px; }
-    .tagline { margin-top: 8px; font-style: italic; color: var(--accent); font-size: 18px; }
-    .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 8px; }
-    .btn {
-      border: 0; border-radius: 18px; padding: 10px 18px;
-      font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block;
-    }
-    .btn.sub { background: #f1f1f1; color: #111; }
-    .btn.ghost { background: #272727; color: #fff; }
-    nav.tabs {
-      display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px;
-      border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted);
-    }
-    nav.tabs a { color: inherit; text-decoration: none; padding: 12px 0 14px; }
-    nav.tabs a.active { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-      gap: 32px; margin-top: 28px;
-    }
-    .topic { margin-top: 6px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-    .vtitle { font-size: 20px; margin: 16px 0 8px; }
-    .feature {
-      display: block; margin-bottom: 8px; background: #141414; border: 1px solid #2f2f2f;
-      border-radius: 12px; padding: 18px 20px; text-decoration: none; color: inherit;
-    }
-    .feature:hover { border-color: var(--accent); }
-    .feature span { display: block; color: var(--accent); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-    .feature strong { display: block; font-size: 28px; line-height: 1.15; margin-bottom: 8px; }
-    .feature p { margin: 0; color: #ccc; font-size: 15px; line-height: 1.5; }
-    .desc {
-      background: #272727; border-radius: 12px; padding: 14px 16px;
-      font-size: 14px; line-height: 1.55; color: #ddd; white-space: pre-wrap;
-    }
-    .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-    .door {
-      display: block; background: #181818; border: 1px solid #2f2f2f; border-radius: 12px;
-      padding: 16px 18px; text-decoration: none; color: inherit;
-    }
-    .door:hover { border-color: var(--accent); }
-    .door span { display: block; color: var(--accent); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-    .door strong { display: block; font-size: 18px; margin-bottom: 4px; }
-    .door p { margin: 0; color: #bbb; font-size: 14px; line-height: 1.45; }
-    .about a.more { color: var(--accent); font-weight: 700; text-decoration: none; }
-    aside .about {
-      background: #181818; border: 1px solid #2f2f2f;
-      border-radius: 12px; padding: 18px;
-    }
-    aside h2 { font-size: 16px; margin-bottom: 10px; }
-    aside p { color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip {
-      font-size: 12px; background: #272727; border-radius: 999px;
-      padding: 6px 10px; color: #ddd;
-    }
-    .contact {
-      margin-top: 16px;
-      background: #141414;
-      border: 1px solid #2f2f2f;
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .contact h2 { font-size: 16px; margin: 0 0 8px; }
-    .contact p { color: #ccc; font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
-    .contact a.mail {
-      display: inline-block;
-      color: #0b0b0b;
-      background: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 18px;
-      padding: 10px 16px;
-      font-size: 14px;
-    }
-    .contact .alt { margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .contact .alt a { color: var(--accent); }
-    .nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 40; backdrop-filter: blur(10px); }
-    @media (max-width: 860px) {
-      .identity { flex-wrap: wrap; align-items: center; margin-top: -36px; }
-      .avatar { width: 88px; height: 88px; }
-      .actions { margin-left: 0; width: 100%; }
-      .layout { grid-template-columns: 1fr; }
-      .doors { grid-template-columns: 1fr; }
-      .meta h1 { font-size: 22px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css?v=4" />
 </head>
-<body class="bg-black text-white">
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="js/navbar.js?v=4"></script>
 
-<script src="js/navbar.js?v=3"></script>
-
-<div class="pt-32">
-  <div class="banner-wrap">
-    <img class="banner" src="assets/banner-2560x1440.jpg" alt="Psykter's Space, from the cosmos to your imagination" />
-  </div>
-
-  <main class="channel">
-    <div class="identity">
-      <img class="avatar" src="assets/profile-dark-800.png" alt="Psykter" />
-      <div class="meta">
-        <h1>Psykter's Space</h1>
-        <div class="handle">@PsyktersSpace</div>
-        <div class="tagline">From the cosmos to your imagination</div>
-        <div class="topic">Orbwatch · lights that notice you</div>
-      </div>
-      <div class="actions">
-        <a class="btn sub" href="https://www.youtube.com/@ir9721" target="_blank" rel="noopener">Psykter's Space · YouTube</a>
-        <a class="btn ghost" href="https://x.com/AlienPsykter" target="_blank" rel="noopener">X</a>
-        <a class="btn ghost" href="crew.html">Crew</a>
-      </div>
+<header class="hero">
+  <div class="psn-orb orb-a" aria-hidden="true"></div><div class="psn-orb orb-b" aria-hidden="true"></div><div class="psn-orb orb-c" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Psykter's Space · UFO &amp; UAP community</p>
+    <h1>You saw something. <em>You're not alone.</em></h1>
+    <p class="lead">A quiet, moderated place to share what you've witnessed in the sky, and to read what others have seen. No account. No face. Nothing you don't choose to share.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="/share">Share your experience</a>
+      <a class="btn ghost" href="/experiences">Read community accounts</a>
     </div>
-
-    <nav class="tabs">
-      <a href="orbwatch.html">Orbwatch</a>
-      <a class="active" href="#home">Home</a>
-      <a href="about.html">About</a>
-      <a href="stories.html">Stories</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="missions.html">Missions</a>
-      <a href="crew.html">Crew</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="layout" id="home">
-      <section>
-        <a class="feature" href="orbwatch.html">
-          <span>Now logging</span>
-          <strong>Orbwatch</strong>
-          <p>Lights that notice you. Orbs that pace a car, split into a smaller light, and change when filmed. Read the field journal.</p>
-        </a>
-        <h2 class="vtitle">Stories, pictures, and signals</h2>
-        <div class="desc">Psykter's Space is the public archive. The current log is Orbwatch. The stories, the gallery, and Eko7 are still here.</div>
-        <div class="doors">
-          <a class="door" href="orbwatch.html">
-            <span>Log</span>
-            <strong>Orbwatch</strong>
-            <p>The field journal of lights that notice you.</p>
-          </a>
-          <a class="door" href="stories.html">
-            <span>Read</span>
-            <strong>Stories</strong>
-            <p>Fiction and transmissions from the archive.</p>
-          </a>
-          <a class="door" href="gallery.html">
-            <span>See</span>
-            <strong>Gallery</strong>
-            <p>Faces, beings, ships, and sky.</p>
-          </a>
-          <a class="door" href="missions.html">
-            <span>Join</span>
-            <strong>Missions</strong>
-            <p>Signals, artifacts, and the crew call.</p>
-          </a>
-          <a class="door" href="crew.html">
-            <span>Play</span>
-            <strong>Crew</strong>
-            <p>Games, stories, and Eko7.</p>
-          </a>
-        </div>
-      </section>
-
-      <aside>
-        <div class="about" id="about">
-          <h2>About</h2>
-          <p>This site holds the stories, the pictures, and the questions.</p>
-          <p>The longer introduction is on its own page.</p>
-          <a class="more" href="about.html">Who is Psykter</a>
-        </div>
-        <div class="contact" id="contact">
-          <h2>Contact</h2>
-          <p>Write, or find the same signal on YouTube and X.</p>
-          <a class="mail" href="mailto:findme@psykter.net">findme@psykter.net</a>
-          <div class="alt">
-            Or <a href="https://www.youtube.com/@ir9721" target="_blank" rel="noopener">Psykter's Space on YouTube</a>
-            · <a href="https://x.com/AlienPsykter" target="_blank" rel="noopener">@AlienPsykter</a>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </main>
-</div>
-
-<div id="eko7-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
-  <div class="bg-gray-900 w-full max-w-lg mx-4 rounded-3xl overflow-hidden border border-cyan-400">
-    <div class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex items-center">
-      <span class="text-3xl mr-3">🪐</span>
-      <div class="flex-1">
-        <h3 class="font-bold text-white">Eko7 · Live Transmission</h3>
-        <p class="text-cyan-200 text-sm">Cosmic Guide · Always listening</p>
-      </div>
-      <button type="button" onclick="closeEko7Chat()" class="text-white text-3xl leading-none">×</button>
-    </div>
-    <div id="eko7-messages" class="h-96 p-4 overflow-y-auto bg-gray-950 flex flex-col gap-3"></div>
-    <div class="p-4 border-t border-gray-700 flex gap-2">
-      <input id="eko7-input" type="text" placeholder="Send a signal to Eko7..."
-             class="flex-1 bg-gray-800 text-white rounded-2xl px-5 py-3 focus:outline-none">
-      <button type="button" onclick="sendToEko7()" class="bg-cyan-500 hover:bg-cyan-400 px-8 rounded-2xl font-medium">Send</button>
+    <div class="hero-trust">
+      <span>No account needed</span><span>Every post read by a human first</span><span>Locations blurred to ~10 km</span><span>18+ community</span>
     </div>
   </div>
-</div>
+</header>
 
-<script src="js/eko7-chat.js"></script>
-<script>
-  function toggleMobileMenu() {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-  }
-  document.getElementById('eko7-input') && document.getElementById('eko7-input').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') sendToEko7();
-  });
-</script>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How it works</p><h2 class="sec-title">Three steps. You stay in control.</h2></div>
+    <div class="grid c3 steps">
+      <div class="card step"><h3>Tell your story</h3><p>Describe what happened, when, and roughly where. Use a handle or stay anonymous. An email is optional and never shown.</p></div>
+      <div class="card step"><h3>A person reviews it</h3><p>Nothing goes live automatically. We check for private details, spam and harassment, then approve, or decline with respect.</p></div>
+      <div class="card step"><h3>Readers find you</h3><p>Approved accounts join a public archive that anyone can browse by category and year. Anything can be reported or removed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="latest-section">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">From the community</p><h2 class="sec-title">Latest accounts</h2><p class="muted">Shared by people like you. Personal, unverified, and published only after review.</p></div>
+    <div class="grid c3" id="latest"></div>
+    <p class="btn-row home-more"><a class="btn ghost" href="/experiences">Browse the full archive →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Built to be safe</p><h2 class="sec-title">Private by design</h2></div>
+    <div class="grid c2">
+      <div class="card"><h3>Faceless by default</h3><p class="muted">No accounts, no profiles, no photos of you. Post under a handle or as Anonymous.</p></div>
+      <div class="card"><h3>Blurred locations</h3><p class="muted">Locations are rounded to a grid about 10 km wide. Exact coordinates are never stored, and street addresses are rejected.</p></div>
+      <div class="card"><h3>Human moderated</h3><p class="muted">Every account is read before it appears. Readers can report anything, and serious reports hide a post immediately.</p></div>
+      <div class="card"><h3>Your account stays yours</h3><p class="muted">Want something removed? Email <a href="mailto:findme@psykter.net">findme@psykter.net</a> and it will be taken down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap feature-split">
+    <div>
+      <p class="eyebrow">Now logging</p>
+      <h2 class="sec-title">Orbwatch: lights that notice you</h2>
+      <p class="lead orb-lead">Orbs that pace a car, split into a smaller light, and change when filmed. The field journal behind the channel, and a guide to what to look for before you share.</p>
+      <div class="btn-row"><a class="btn ghost" href="/orbwatch">Open the field journal</a></div>
+    </div>
+    <img src="assets/stories/orbs.jpg" alt="Glowing orbs against a dark sky" loading="lazy" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">From the archive</p><h2 class="sec-title">Stories, pictures, and signals</h2></div>
+    <div class="grid c3">
+      <a class="card hover thumb-card" href="/stories"><img src="assets/stories/euphroxan.jpg" alt="" loading="lazy" /><div><h3>Stories</h3><p>Fiction and transmissions from the imagination side of Psykter's Space.</p></div></a>
+      <a class="card hover thumb-card" href="/gallery"><img src="assets/gallery/cosmos-04.jpg" alt="" loading="lazy" /><div><h3>Gallery</h3><p>Faces, beings, ships, and sky.</p></div></a>
+      <a class="card hover thumb-card" href="/about"><img src="assets/gallery/face-04.jpg" alt="" loading="lazy" /><div><h3>About Psykter</h3><p>The wandering observer behind the signal, and the Zentials.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card follow">
+      <div><h2 class="sec-title">Follow the signal</h2><p class="muted">New videos and field notes land here first.</p></div>
+      <div class="social-row">
+        <a class="btn primary" href="https://www.youtube.com/@ir9721" target="_blank" rel="noopener">YouTube · PSYKTER'S SPACE</a>
+        <a class="btn ghost" href="https://x.com/AlienPsykter" target="_blank" rel="noopener">X · @AlienPsykter</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="js/community.js?v=4"></script>
+<script src="js/home.js?v=4"></script>
 </body>
 </html>

@@ -266,3 +266,19 @@ Your Psykters Nebula website is now:
 5. **Consider additional features** (forms, e-commerce, etc.)
 
 Good luck with your deployment! 🌌
+
+
+---
+
+## Community features (Functions + D1) - added in the 2026 redesign
+
+The site is still deployed from the repo root with **no build command**. What is new:
+
+- `functions/` is compiled automatically by Cloudflare Pages (Git integration) into Pages Functions.
+- `_routes.json` limits Function invocations to `/api/*` and `/admin*`, so static pages stay free/unlimited.
+- `wrangler.toml` declares the `DB` (D1) binding. When a `wrangler.toml` with `pages_build_output_dir`
+  exists, the **dashboard settings for variables/bindings are managed from the file**, so copy the real
+  D1 `database_id`, Turnstile site key and Access values into it (none are secrets), and add the two
+  **secrets** (`TURNSTILE_SECRET_KEY`, `HASH_SALT`) in the dashboard.
+- One-time Cloudflare setup (D1, Turnstile, Access, secrets) is documented step by step in
+  `docs/COMMUNITY_PLAN.md`.

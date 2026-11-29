@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community experiences · Psykter's Space</title>
+  <meta name="description" content="Browse approved UFO and UAP experiences shared by the Psykter's Space community. Filter by category and year." />
+  <meta property="og:site_name" content="Psykter's Space" />
+  <meta property="og:title" content="Community experiences · Psykter's Space" />
+  <meta property="og:description" content="Browse approved UFO and UAP experiences shared by the Psykter's Space community. Filter by category and year." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psykter.net/experiences" />
+  <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Community experiences · Psykter's Space" />
+  <meta name="twitter:description" content="Browse approved UFO and UAP experiences shared by the Psykter's Space community. Filter by category and year." />
+  <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="assets/profile-dark-800.png" />
+  <link rel="stylesheet" href="css/site.css?v=4" />
+</head>
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="js/navbar.js?v=4"></script>
+
+<main class="wrap page-top">
+  <div class="exp-head">
+    <div>
+      <p class="eyebrow">Community archive</p>
+      <h1 class="title">Experiences</h1>
+      <p class="lead exp-lead">Accounts shared by community members. Each one is personal and unverified, and was read by a person before it was published.</p>
+    </div>
+    <a class="btn primary" href="/share">Share yours</a>
+  </div>
+
+  <form id="f-form" class="filters" role="search">
+    <div>
+      <div class="chips" id="cats" role="group" aria-label="Category">
+        <button type="button" class="chip active" data-cat="">All</button>
+        <button type="button" class="chip" data-cat="lights">Lights</button>
+        <button type="button" class="chip" data-cat="craft">Craft</button>
+        <button type="button" class="chip" data-cat="encounter">Encounter</button>
+        <button type="button" class="chip" data-cat="other">Other</button>
+      </div>
+    </div>
+    <div class="sub">
+      <label class="visually-hidden" for="f-q">Search</label>
+      <input class="input narrow-input" id="f-q" type="search" placeholder="Search words or place" maxlength="80" />
+      <label class="visually-hidden" for="f-year">Year</label>
+      <select class="select narrow-input" id="f-year"><option value="">Any year</option></select>
+      <label class="visually-hidden" for="f-sort">Sort</label>
+      <select class="select narrow-input" id="f-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+      <button class="btn ghost small" type="submit">Search</button>
+    </div>
+  </form>
+  <p class="muted" id="count" aria-live="polite"></p>
+
+  <div class="grid c2" id="list"></div>
+  <div class="pager" id="pager"></div>
+</main>
+
+<div class="modal" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-h">
+  <form class="box form" id="report-form">
+    <h2 id="report-h" class="report-h">Report this account</h2>
+    <p class="muted" id="report-title"></p>
+    <div class="field">
+      <label for="report-reason">Reason</label>
+      <select class="select" id="report-reason" required>
+        <option value="personal_info">Shares someone's personal information</option>
+        <option value="harassment">Harassment or hate</option>
+        <option value="spam">Spam or advertising</option>
+        <option value="illegal">Illegal or dangerous content</option>
+        <option value="hoax_or_fake">Looks fake or deliberately misleading</option>
+        <option value="other">Something else</option>
+      </select>
+    </div>
+    <div class="field"><label for="report-details">Details <span class="opt">(optional)</span></label><textarea class="textarea short" id="report-details" maxlength="500"></textarea></div>
+    <div class="notice" id="report-msg" hidden></div>
+    <div class="btn-row"><button type="submit" class="btn primary" id="report-send">Send report</button><button type="button" class="btn ghost" id="report-cancel">Cancel</button></div>
+    <p class="hint">Reports are anonymous. Reports about personal information or illegal content hide the account right away while a moderator looks.</p>
+  </form>
+</div>
+<script src="js/community.js?v=4"></script>
+<script src="js/experiences.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Psykter's Space (psykter.net) — Cloudflare Pages + Functions + D1.
+# No secrets live here. Secrets go in the Pages dashboard (or `wrangler pages secret put`).
+name = "psykters-nebula"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "psykter-community"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"      # from `wrangler d1 create psykter-community`
+migrations_dir = "migrations"
+
+# Non-secret variables (override per environment in the dashboard if you prefer).
+[vars]
+SITE_ORIGIN = "https://psykter.net"
+CONSENT_VERSION = "2026-11-draft"
+# Cloudflare Turnstile *site key* (public). Create the widget in the dashboard and paste it here
+# or set it as a Pages variable. Local dev uses Cloudflare's published always-pass test key.
+TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+# Cloudflare Access (Zero Trust) values used to verify the Access JWT inside the Functions.
+ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD_TAG"
+
+# Secrets (NOT here): TURNSTILE_SECRET_KEY, HASH_SALT

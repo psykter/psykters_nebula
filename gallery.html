@@ -2,197 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gallery · Psykter's Space</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
-    body { font-family: 'Space Grotesk', sans-serif; }
-    .starfield { position: fixed; inset: 0; background: radial-gradient(circle at center, #0a0a1f 0%, #000 100%); z-index: -1; overflow: hidden; }
-    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 4s infinite alternate; }
-    @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
-    .nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 40; backdrop-filter: blur(10px); }
-    .chip { border: 1px solid #3f3f3f; color: #ccc; background: #141414; border-radius: 999px; padding: 8px 14px; font-size: 13px; }
-    .chip.active { background: #8cebe6; color: #0b0b0b; border-color: #8cebe6; font-weight: 700; }
-    .tile { overflow: hidden; border-radius: 1.25rem; border: 1px solid rgba(255,255,255,.08); background: #111; cursor: pointer; }
-    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-    .tile:hover img { transform: scale(1.06); }
-    .tile.tall { grid-row: span 2; }
-    .tile.wide { grid-column: span 2; }
-    @media (max-width: 700px) { .tile.wide { grid-column: span 1; } .tile.tall { grid-row: span 1; } }
-    #lightbox { display: none; }
-    #lightbox.open { display: flex; }
-  </style>
+  <meta name="description" content="Faces, beings, ships, and sky from Psykter's Space." />
+  <meta property="og:site_name" content="Psykter's Space" />
+  <meta property="og:title" content="Gallery · Psykter's Space" />
+  <meta property="og:description" content="Faces, beings, ships, and sky from Psykter's Space." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psykter.net/gallery" />
+  <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gallery · Psykter's Space" />
+  <meta name="twitter:description" content="Faces, beings, ships, and sky from Psykter's Space." />
+  <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="assets/profile-dark-800.png" />
+  <link rel="stylesheet" href="css/site.css?v=4" />
 </head>
-<body class="bg-black text-white">
-<div class="starfield" id="starfield"></div>
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="js/navbar.js?v=4"></script>
 
-<script src="js/navbar.js?v=3"></script>
-
-<main class="pt-36 pb-20 px-6 max-w-6xl mx-auto">
-  <p class="text-cyan-400 text-sm tracking-widest uppercase mb-3">Visual archive</p>
-  <h1 class="text-5xl font-bold tracking-tight mb-4">Gallery</h1>
-  <p class="text-gray-300 text-lg max-w-2xl mb-8">
-    Faces, beings, ships, and sky from Psykter's Space. The sky pictures sit with Orbwatch, the field journal of lights that notice you.
-  </p>
-
-  <div class="flex flex-wrap gap-2 mb-10" id="filters">
-    <button class="chip active" data-filter="all">All</button>
-    <button class="chip" data-filter="faces">Faces</button>
-    <button class="chip" data-filter="beings">Beings</button>
-    <button class="chip" data-filter="cosmos">Cosmos</button>
-    <button class="chip" data-filter="craft">Craft</button>
-    <button class="chip" data-filter="stories">Stories</button>
-    <button class="chip" data-filter="crew">Crew</button>
-  </div>
-
-  <div id="grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 auto-rows-[160px] md:auto-rows-[180px]"></div>
+<main class="wrap page-top">
+  <p class="eyebrow">Visual archive</p>
+  <h1 class="title">Gallery</h1>
+  <p class="lead lead-gap">Faces, beings, ships, and sky from Psykter's Space. The sky pictures sit with <a href="/orbwatch">Orbwatch</a>, the field journal of lights that notice you.</p>
+  <div class="filters"><div class="chips" id="filters" role="group" aria-label="Filter">
+    <button class="chip active" data-filter="all">All</button><button class="chip" data-filter="faces">Faces</button><button class="chip" data-filter="beings">Beings</button><button class="chip" data-filter="cosmos">Cosmos</button><button class="chip" data-filter="craft">Craft</button><button class="chip" data-filter="stories">Stories</button><button class="chip" data-filter="crew">Crew</button>
+  </div></div>
+  <div id="grid" class="mosaic"></div>
 </main>
 
-<footer class="py-12 text-center text-gray-500 text-sm border-t border-white/10">
-  © Psykter's Space · From the cosmos to your imagination<br />
-  <a href="https://x.com/AlienPsykter" target="_blank" class="text-cyan-400 hover:text-cyan-300">@AlienPsykter</a>
-</footer>
-
-<div id="lightbox" class="fixed inset-0 bg-black/92 z-50 items-center justify-center p-4">
-  <button type="button" id="lb-close" class="absolute top-5 right-6 text-4xl text-gray-400 hover:text-white">×</button>
-  <button type="button" id="lb-prev" class="absolute left-3 md:left-8 text-3xl text-gray-400 hover:text-white">‹</button>
-  <button type="button" id="lb-next" class="absolute right-3 md:right-8 text-3xl text-gray-400 hover:text-white">›</button>
-  <div class="max-w-4xl w-full text-center">
-    <img id="lb-img" alt="" class="max-h-[72vh] w-auto max-w-full mx-auto rounded-2xl border border-white/10" />
-    <h2 id="lb-title" class="text-2xl font-bold mt-5"></h2>
-    <p id="lb-cap" class="text-gray-400 mt-2"></p>
-    <a id="lb-link" href="#" class="hidden inline-block mt-4 text-cyan-400">Read the story →</a>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" id="lb-close" class="lb-btn" aria-label="Close">×</button>
+  <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous">‹</button>
+  <button type="button" id="lb-next" class="lb-btn" aria-label="Next">›</button>
+  <div class="lb-body">
+    <img id="lb-img" alt="" />
+    <h2 id="lb-title" class="lb-title"></h2>
+    <p id="lb-cap" class="muted"></p>
+    <a id="lb-link" href="#" hidden class="btn ghost small">Read the story →</a>
   </div>
 </div>
-
-<div id="eko7-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
-  <div class="bg-gray-900 w-full max-w-lg mx-4 rounded-3xl overflow-hidden border border-cyan-400">
-    <div class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex items-center">
-      <span class="text-3xl mr-3">🪐</span>
-      <div class="flex-1">
-        <h3 class="font-bold text-white">Eko7 · Live Transmission</h3>
-        <p class="text-cyan-200 text-sm">Cosmic Guide · Always listening</p>
-      </div>
-      <button type="button" onclick="closeEko7Chat()" class="text-white text-3xl leading-none">×</button>
-    </div>
-    <div id="eko7-messages" class="h-96 p-4 overflow-y-auto bg-gray-950 flex flex-col gap-3"></div>
-    <div class="p-4 border-t border-gray-700 flex gap-2">
-      <input id="eko7-input" type="text" placeholder="Send a signal to Eko7..." class="flex-1 bg-gray-800 text-white rounded-2xl px-5 py-3 focus:outline-none" />
-      <button type="button" onclick="sendToEko7()" class="bg-cyan-500 hover:bg-cyan-400 px-8 rounded-2xl font-medium">Send</button>
-    </div>
-  </div>
-</div>
-
-<script src="js/eko7-chat.js"></script>
-<script>
-  const ITEMS = [
-    { src: "assets/gallery/face-01.jpg", cat: "faces", title: "Psykter mark I", cap: "The original circular face — still the channel avatar.", size: "tall" },
-    { src: "assets/gallery/face-02.jpg", cat: "faces", title: "Psykter mark II", cap: "Flame-and-orbit variant of the same being.", size: "" },
-    { src: "assets/gallery/face-03.jpg", cat: "faces", title: "Psykter mark III", cap: "Circuit-crown portrait used in early branding.", size: "" },
-    { src: "assets/gallery/being-02.jpg", cat: "beings", title: "Astral visitor II", cap: "A closer look at the same presence.", size: "" },
-    { src: "assets/gallery/cosmos-02.jpg", cat: "cosmos", title: "Swirl", cap: "Also the cover for Dreaming Beyond Stars.", size: "", link: "templates/dreaming-beyond-stars.html", linkText: "Read Dreaming Beyond Stars" },
-    { src: "assets/gallery/face-04.jpg", cat: "faces", title: "Watching", cap: "Wide-eyed study. One of the first large alien portraits.", size: "wide" },
-    { src: "assets/gallery/being-01.jpg", cat: "beings", title: "Astral visitor", cap: "Tall, quiet, standing in the dark like it already knew the room.", size: "tall" },
-    { src: "assets/gallery/being-04.jpg", cat: "beings", title: "Field portrait", cap: "Painted like a contactee’s memory, not a textbook.", size: "tall" },
-    { src: "assets/stories/euphroxan.jpg", cat: "stories", title: "Journey to Euphroxan", cap: "The Lone Star Voyager’s destination.", size: "", link: "templates/journey-to-euphroxan.html", linkText: "Read Journey to Euphroxan" },
-    { src: "assets/stories/orbs.jpg", cat: "stories", title: "Orbwatch", cap: "Lights that notice you. The current field journal.", size: "", link: "orbwatch.html", linkText: "Open Orbwatch" },
-    { src: "assets/stories/crops.jpg", cat: "stories", title: "Crops and Cosmos", cap: "The Greenfield farm, visited.", size: "", link: "templates/crops-and-cosmos.html", linkText: "Read Crops and Cosmos" },
-    { src: "assets/gallery/being-06.jpg", cat: "beings", title: "Portal", cap: "A ring you do not step through casually.", size: "" },
-    { src: "assets/gallery/being-10.jpg", cat: "beings", title: "GhostCode", cap: "Eko7 at the keyboard. The exploration desk, off duty.", size: "" },
-    { src: "assets/gallery/being-08.jpg", cat: "beings", title: "Eko’s face", cap: "The chatbot as a being, before it had a page.", size: "" },
-    { src: "assets/gallery/being-07.jpg", cat: "beings", title: "Alien tech", cap: "Hardware that does not look like it was made here.", size: "wide" },
-    { src: "assets/gallery/being-09.jpg", cat: "beings", title: "Astral skin", cap: "A grey that carries the sky under the skin.", size: "tall" },
-    { src: "assets/gallery/cosmos-01.jpg", cat: "cosmos", title: "Galaxy", cap: "A working sky for Psykter’s Space.", size: "wide" },
-    { src: "assets/gallery/crew-01.jpg", cat: "crew", title: "Captain Eko", cap: "The expeditionary overseer, standing watch.", size: "tall" },
-    { src: "assets/gallery/cosmos-04.jpg", cat: "cosmos", title: "Transit", cap: "The road between worlds.", size: "wide" },
-    { src: "assets/gallery/cosmos-05.jpg", cat: "cosmos", title: "Station", cap: "A place to dock, not to stay.", size: "wide" },
-    { src: "assets/gallery/craft-01.jpg", cat: "craft", title: "Psykter’s ship", cap: "The vessel as drawn for the site.", size: "wide" },
-    { src: "assets/gallery/craft-02.jpg", cat: "craft", title: "Destroyer", cap: "The other kind of visitor.", size: "wide" },
-    { src: "assets/stories/aria.jpg", cat: "stories", title: "Aria’s Epiphany", cap: "Cover art for the synthocognition tale.", size: "wide", link: "templates/arias-epiphany.html", linkText: "Read Aria’s Epiphany" }
-  ];
-
-  const grid = document.getElementById("grid");
-  let filter = "all";
-  let visible = ITEMS.slice();
-  let idx = 0;
-
-  function render() {
-    visible = ITEMS.filter((it) => filter === "all" || it.cat === filter);
-    grid.innerHTML = visible.map((it, i) => {
-      const cls = "tile " + (it.size || "");
-      return `<button type="button" class="${cls}" data-i="${i}" aria-label="${it.title}">
-        <img src="${it.src}" alt="${it.title}" />
-      </button>`;
-    }).join("");
-    grid.querySelectorAll(".tile").forEach((el) => {
-      el.addEventListener("click", () => openLb(+el.dataset.i));
-    });
-  }
-
-  function openLb(i) {
-    idx = i;
-    const it = visible[idx];
-    document.getElementById("lb-img").src = it.src;
-    document.getElementById("lb-img").alt = it.title;
-    document.getElementById("lb-title").textContent = it.title;
-    document.getElementById("lb-cap").textContent = it.cap;
-    const link = document.getElementById("lb-link");
-    if (it.link) {
-      link.href = it.link;
-      link.textContent = it.linkText || "Read the story →";
-      link.classList.remove("hidden");
-    } else {
-      link.classList.add("hidden");
-    }
-    document.getElementById("lightbox").classList.add("open");
-  }
-  function closeLb() { document.getElementById("lightbox").classList.remove("open"); }
-  function step(d) {
-    if (!visible.length) return;
-    openLb((idx + d + visible.length) % visible.length);
-  }
-
-  document.getElementById("filters").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-filter]");
-    if (!btn) return;
-    filter = btn.dataset.filter;
-    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
-    render();
-  });
-  document.getElementById("lb-close").onclick = closeLb;
-  document.getElementById("lb-prev").onclick = () => step(-1);
-  document.getElementById("lb-next").onclick = () => step(1);
-  document.getElementById("lightbox").addEventListener("click", (e) => {
-    if (e.target.id === "lightbox") closeLb();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!document.getElementById("lightbox").classList.contains("open")) return;
-    if (e.key === "Escape") closeLb();
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
-  });
-
-  function toggleMobileMenu() {
-    document.getElementById("mobile-menu").classList.toggle("hidden");
-  }
-  document.getElementById("eko7-input").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") sendToEko7();
-  });
-  (function () {
-    const c = document.getElementById("starfield");
-    for (let i = 0; i < 180; i++) {
-      const s = document.createElement("div");
-      s.className = "star";
-      s.style.width = s.style.height = Math.random() * 2 + 1 + "px";
-      s.style.left = Math.random() * 100 + "vw";
-      s.style.top = Math.random() * 100 + "vh";
-      s.style.animationDelay = Math.random() * 4 + "s";
-      c.appendChild(s);
-    }
-  })();
-  render();
-</script>
+<script src="js/gallery.js?v=4"></script>
 </body>
 </html>

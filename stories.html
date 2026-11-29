@@ -2,142 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stories · Psykter's Space</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
-    body { font-family: 'Space Grotesk', sans-serif; }
-    .starfield { position: fixed; inset: 0; background: radial-gradient(circle at center, #0a0a1f 0%, #000 100%); z-index: -1; overflow: hidden; }
-    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 4s infinite alternate; }
-    @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 1; } }
-    .nav-fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 40; backdrop-filter: blur(10px); }
-  </style>
+  <meta name="description" content="Fiction and transmissions from the imagination side of Psykter's Space: androids, farms, first contact, and a planet that dreams of Earth." />
+  <meta property="og:site_name" content="Psykter's Space" />
+  <meta property="og:title" content="Stories · Psykter's Space" />
+  <meta property="og:description" content="Fiction and transmissions from the imagination side of Psykter's Space: androids, farms, first contact, and a planet that dreams of Earth." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psykter.net/stories" />
+  <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stories · Psykter's Space" />
+  <meta name="twitter:description" content="Fiction and transmissions from the imagination side of Psykter's Space: androids, farms, first contact, and a planet that dreams of Earth." />
+  <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="assets/profile-dark-800.png" />
+  <link rel="stylesheet" href="css/site.css?v=4" />
 </head>
-<body class="bg-black text-white">
-<div class="starfield" id="starfield"></div>
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="js/navbar.js?v=4"></script>
 
-<script src="js/navbar.js?v=3"></script>
+<main class="wrap page-top">
+  <p class="eyebrow">The imagination side</p>
+  <h1 class="title">Stories</h1>
+  <p class="lead lead-gap">Real experiences live in the <a href="/experiences">community archive</a>. These are the invented ones: transmissions about first contact, androids, farms, and a planet that dreams of Earth.</p>
 
-<main class="pt-36 pb-20 px-6 max-w-6xl mx-auto">
-  <p class="text-cyan-400 text-sm tracking-widest uppercase mb-3">From the archive</p>
-  <h1 class="text-5xl font-bold tracking-tight mb-4">Stories</h1>
-  <p class="text-gray-300 text-lg max-w-2xl mb-14">
-    The current log is Orbwatch. The older tales stay in the archive — androids, farms, first contact, and a planet that dreams of Earth.
-  </p>
+  <div class="grid c2">
+    <a class="card hover thumb-card feature-card" href="/orbwatch"><img src="assets/stories/orbs.jpg" alt="" /><div><p class="eyebrow">Current log</p><h3>Orbwatch</h3><p>Lights that notice you. Orbs that pace, split, and change when filmed. This is the field journal.</p></div></a>
+    <a class="card hover thumb-card feature-card" href="play/aid.html"><img src="play/aid/images/alien-invader-dark.png" alt="" class="contain" /><div><p class="eyebrow">Play</p><h3>Alien Invasion Defense</h3><p>An arcade game from the CosmicCrew workshop. Arrow keys to move, space to fire.</p></div></a>
+  </div>
 
-  <div class="grid md:grid-cols-2 gap-8">
-    <a href="orbwatch.html" class="group bg-gray-900/70 border border-cyan-400/50 rounded-3xl overflow-hidden hover:border-cyan-300 transition md:col-span-2">
-      <img src="assets/stories/orbs.jpg" alt="Orbwatch" class="w-full h-64 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-cyan-400 mb-2">CURRENT LOG</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-cyan-300">Orbwatch</h2>
-        <p class="text-gray-400">Lights that notice you. Orbs that pace, split, and change when filmed. This is the field journal.</p>
-      </div>
-    </a>
-    <a href="templates/arias-epiphany.html" class="group bg-gray-900/70 border border-purple-400/30 rounded-3xl overflow-hidden hover:border-purple-400 transition">
-      <img src="assets/stories/aria.jpg" alt="Aria's Epiphany" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-purple-400 mb-2">SYNTHOCOGNITION</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-purple-300">Aria's Epiphany</h2>
-        <p class="text-gray-400">In the remote mountains, Synths Laboratories builds an android who learns empathy — then has to keep it.</p>
-      </div>
-    </a>
-    <a href="templates/journey-to-euphroxan.html" class="group bg-gray-900/70 border border-cyan-400/30 rounded-3xl overflow-hidden hover:border-cyan-400 transition">
-      <img src="assets/stories/euphroxan.jpg" alt="Journey to Euphroxan" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-cyan-400 mb-2">THE LONE STAR VOYAGER · 2442</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-cyan-300">Journey to Euphroxan</h2>
-        <p class="text-gray-400">Captain Ethan Houston sails for a bioluminescent world where nature and technology already live as one.</p>
-      </div>
-    </a>
-    <a href="templates/dreaming-beyond-stars.html" class="group bg-gray-900/70 border border-pink-400/30 rounded-3xl overflow-hidden hover:border-pink-400 transition">
-      <img src="assets/stories/dreaming.jpg" alt="Dreaming Beyond Stars" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-pink-400 mb-2">ZEPHYRION</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-pink-300">Dreaming Beyond Stars</h2>
-        <p class="text-gray-400">Zara of Xal'haris dreams as a human on Earth — and wakes a civilization that thought dreams were extinct.</p>
-      </div>
-    </a>
-    <a href="templates/orbs-of-the-ever-changing-presence.html" class="group bg-gray-900/70 border border-white/20 rounded-3xl overflow-hidden hover:border-white/50 transition">
-      <img src="assets/stories/orbs.jpg" alt="Orbs of the Ever-Changing Presence" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-gray-400 mb-2">THE FOREST</div>
-        <h2 class="text-2xl font-bold mb-2">Orbs of the Ever-Changing Presence</h2>
-        <p class="text-gray-400">Elara follows twilight into the woods and meets lights that remember every civilization that ever was.</p>
-      </div>
-    </a>
-    <a href="templates/crops-and-cosmos.html" class="group bg-gray-900/70 border border-emerald-400/30 rounded-3xl overflow-hidden hover:border-emerald-400 transition">
-      <img src="assets/stories/crops.jpg" alt="Crops and Cosmos" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-emerald-400 mb-2">THE GREENFIELDS</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-emerald-300">Crops and Cosmos</h2>
-        <p class="text-gray-400">Adorable visitors land on a family farm. Zippy comes in peace. The harvest is friendship.</p>
-      </div>
-    </a>
-    <a href="templates/san-antonio-1890.html" class="group bg-gray-900/70 border border-amber-400/30 rounded-3xl overflow-hidden hover:border-amber-400 transition">
-      <img src="assets/stories/san-antonio.jpg" alt="San Antonio, 1890" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-amber-400 mb-2">TEXAS · 1890</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-amber-300">San Antonio, 1890</h2>
-        <p class="text-gray-400">Ranchers unearth a craft in the Hill Country. The world is not ready. The visitors already are.</p>
-      </div>
-    </a>
-    <a href="templates/beyond-the-horizon.html" class="group bg-gray-900/70 border border-sky-400/30 rounded-3xl overflow-hidden hover:border-sky-400 transition">
-      <img src="assets/stories/horizon.jpg" alt="Beyond the Horizon" class="w-full h-56 object-cover" />
-      <div class="p-7">
-        <div class="text-xs text-sky-400 mb-2">THE GREAT MIGRATION</div>
-        <h2 class="text-2xl font-bold mb-2 group-hover:text-sky-300">Beyond the Horizon</h2>
-        <p class="text-gray-400">Earth’s orbit shifts. At Area 51, LTC Williams tries to hold a family and a planet at the same time.</p>
-      </div>
-    </a>
+  <div class="grid c3 stories-grid">
+    <a class="card hover thumb-card" href="templates/arias-epiphany.html"><img src="assets/stories/aria.jpg" alt="" loading="lazy" /><div><p class="eyebrow">SYNTHOCOGNITION</p><h3>Aria's Epiphany</h3><p>In the remote mountains, Synths Laboratories builds an android who learns empathy, then has to keep it.</p></div></a>
+    <a class="card hover thumb-card" href="templates/journey-to-euphroxan.html"><img src="assets/stories/euphroxan.jpg" alt="" loading="lazy" /><div><p class="eyebrow">THE LONE STAR VOYAGER · 2442</p><h3>Journey to Euphroxan</h3><p>Captain Ethan Houston sails for a bioluminescent world where nature and technology already live as one.</p></div></a>
+    <a class="card hover thumb-card" href="templates/dreaming-beyond-stars.html"><img src="assets/stories/dreaming.jpg" alt="" loading="lazy" /><div><p class="eyebrow">ZEPHYRION</p><h3>Dreaming Beyond Stars</h3><p>Zara of Xal'haris dreams as a human on Earth, and wakes a civilization that thought dreams were extinct.</p></div></a>
+    <a class="card hover thumb-card" href="templates/orbs-of-the-ever-changing-presence.html"><img src="assets/stories/orbs.jpg" alt="" loading="lazy" /><div><p class="eyebrow">THE FOREST</p><h3>Orbs of the Ever-Changing Presence</h3><p>Elara follows twilight into the woods and meets lights that remember every civilization that ever was.</p></div></a>
+    <a class="card hover thumb-card" href="templates/crops-and-cosmos.html"><img src="assets/stories/crops.jpg" alt="" loading="lazy" /><div><p class="eyebrow">THE GREENFIELDS</p><h3>Crops and Cosmos</h3><p>Adorable visitors land on a family farm. Zippy comes in peace. The harvest is friendship.</p></div></a>
+    <a class="card hover thumb-card" href="templates/san-antonio-1890.html"><img src="assets/stories/san-antonio.jpg" alt="" loading="lazy" /><div><p class="eyebrow">TEXAS · 1890</p><h3>San Antonio, 1890</h3><p>Ranchers unearth a craft in the Hill Country. The world is not ready. The visitors already are.</p></div></a>
+    <a class="card hover thumb-card" href="templates/beyond-the-horizon.html"><img src="assets/stories/horizon.jpg" alt="" loading="lazy" /><div><p class="eyebrow">THE GREAT MIGRATION</p><h3>Beyond the Horizon</h3><p>Earth's orbit shifts. At Area 51, LTC Williams tries to hold a family and a planet at the same time.</p></div></a>
   </div>
 </main>
-
-<footer class="py-12 text-center text-gray-500 text-sm border-t border-white/10">
-  © Psykter's Space · From the cosmos to your imagination<br />
-  <a href="https://x.com/AlienPsykter" target="_blank" class="text-cyan-400 hover:text-cyan-300">@AlienPsykter</a>
-</footer>
-
-<div id="eko7-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
-  <div class="bg-gray-900 w-full max-w-lg mx-4 rounded-3xl overflow-hidden border border-cyan-400">
-    <div class="bg-gradient-to-r from-purple-600 to-cyan-500 px-6 py-4 flex items-center">
-      <span class="text-3xl mr-3">🪐</span>
-      <div class="flex-1">
-        <h3 class="font-bold text-white">Eko7 · Live Transmission</h3>
-        <p class="text-cyan-200 text-sm">Cosmic Guide · Always listening</p>
-      </div>
-      <button type="button" onclick="closeEko7Chat()" class="text-white text-3xl leading-none">×</button>
-    </div>
-    <div id="eko7-messages" class="h-96 p-4 overflow-y-auto bg-gray-950 flex flex-col gap-3"></div>
-    <div class="p-4 border-t border-gray-700 flex gap-2">
-      <input id="eko7-input" type="text" placeholder="Send a signal to Eko7..." class="flex-1 bg-gray-800 text-white rounded-2xl px-5 py-3 focus:outline-none" />
-      <button type="button" onclick="sendToEko7()" class="bg-cyan-500 hover:bg-cyan-400 px-8 rounded-2xl font-medium">Send</button>
-    </div>
-  </div>
-</div>
-
-<script src="js/eko7-chat.js"></script>
-<script>
-  function toggleMobileMenu() {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-  }
-  document.getElementById('eko7-input').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') sendToEko7();
-  });
-  (function () {
-    const c = document.getElementById('starfield');
-    for (let i = 0; i < 220; i++) {
-      const s = document.createElement('div');
-      s.className = 'star';
-      s.style.width = s.style.height = Math.random() * 2 + 1 + 'px';
-      s.style.left = Math.random() * 100 + 'vw';
-      s.style.top = Math.random() * 100 + 'vh';
-      s.style.animationDelay = Math.random() * 4 + 's';
-      c.appendChild(s);
-    }
-  })();
-</script>
 </body>
 </html>

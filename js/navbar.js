@@ -1,7 +1,8 @@
-// Psykter's Space — shared site navbar.
-// Include with: <script src="js/navbar.js"></script> (or ../js/navbar.js from a subfolder),
-// placed where the nav should appear (right after <body>).
-// Renders the SAME menu on every page; edit this file to change it everywhere.
+// Psykter's Space — shared site chrome: navigation, footer, Eko7 launcher.
+// Include right after <body>:  <script src="js/navbar.js?v=4"></script>
+// (or ../js/navbar.js from a subfolder). Renders the SAME menu + footer on every page;
+// edit this file to change them everywhere. Bump the ?v= number in every page when it changes
+// (the live site otherwise caches the old copy — see _headers).
 
 (function () {
   'use strict';
@@ -10,149 +11,127 @@
   // so links resolve correctly from pages at any depth.
   var ROOT = new URL('../', document.currentScript.src).href;
 
+  // `path` is the clean URL (Cloudflare Pages serves /share for share.html).
   var LINKS = [
-    { label: 'Home',     file: 'index.html' },
-    { label: 'Orbwatch', file: 'orbwatch.html', featured: true },
-    { label: 'About',    file: 'about.html' },
-    { label: 'Stories',  file: 'stories.html' },
-    { label: 'Gallery',  file: 'gallery.html' },
-    { label: 'Missions', file: 'missions.html' },
-    { label: 'Crew',     file: 'crew.html' }
+    { label: 'Home',        path: '' },
+    { label: 'Experiences', path: 'experiences' },
+    { label: 'Orbwatch',    path: 'orbwatch' },
+    { label: 'Stories',     path: 'stories' },
+    { label: 'Gallery',     path: 'gallery' },
+    { label: 'About',       path: 'about' }
   ];
+  var CTA = { label: 'Share yours', path: 'share' };
 
-  // Detect the current page for the active-link highlight.
-  var path = location.pathname;
-  var current = path.split('/').pop() || 'index.html';
-  if (current === '') current = 'index.html';
-  // Story articles highlight "Stories".
-  if (path.indexOf('/templates/') !== -1) current = 'stories.html';
-  var onIndex = current === 'index.html';
+  var YT = 'https://www.youtube.com/@ir9721';
+  var X = 'https://x.com/AlienPsykter';
 
-  var CSS = ''
-    + '#navbar.psn-nav{position:fixed;top:0;left:0;right:0;z-index:40;'
-    + 'background:rgba(0,0,0,.7);border-bottom:1px solid rgba(255,255,255,.1);'
-    + 'backdrop-filter:blur(10px);color:#fff;font-family:inherit;}'
-    + '#navbar .psn-inner{max-width:80rem;margin:0 auto;padding:.75rem 1.5rem;'
-    + 'display:flex;align-items:center;justify-content:space-between;gap:1rem;}'
-    + '#navbar .psn-brand{display:flex;align-items:center;gap:.5rem;flex-shrink:0;text-decoration:none;}'
-    + '#navbar .psn-brand img{width:2rem;height:2rem;border-radius:9999px;object-fit:cover;}'
-    + '#navbar .psn-brand span{font-weight:700;color:#22d3ee;}'
-    + '#navbar .psn-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;column-gap:1.25rem;row-gap:.5rem;font-size:.875rem;}'
-    + '#navbar .psn-links a{color:#d1d5db;text-decoration:none;transition:color .15s;}'
-    + '#navbar .psn-links a:hover{color:#22d3ee;}'
-    + '#navbar .psn-links a.psn-active{color:#22d3ee;font-weight:500;}'
-    + '#navbar .psn-links a.psn-featured{color:#67e8f9;font-weight:600;}'
-    + '#navbar .psn-links a.psn-featured:hover{color:#a5f3fc;}'
-    + '#navbar .psn-eko{background:#06b6d4;color:#fff;border:none;cursor:pointer;'
-    + 'padding:.5rem 1rem;border-radius:9999px;font-size:.875rem;font-weight:500;transition:background .15s;}'
-    + '#navbar .psn-eko:hover{background:#22d3ee;}'
-    + '#navbar .psn-burger{display:none;}'
-    + '#navbar .psn-mobile{display:none;}'
-    // Fallback styles for the injected Eko7 modal (pages that do not ship their own copy).
-    + '#eko7-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:50;}'
-    + '#eko7-modal.hidden{display:none;}'
-    + '#eko7-modal>.psn-eko-box{background:#111827;width:100%;max-width:32rem;margin:0 1rem;border-radius:1.5rem;overflow:hidden;border:1px solid #22d3ee;color:#fff;}'
-    + '#eko7-modal .psn-eko-head{background:linear-gradient(90deg,#9333ea,#06b6d4);padding:1rem 1.5rem;display:flex;align-items:center;}'
-    + '#eko7-modal .psn-eko-head .psn-emoji{font-size:1.875rem;margin-right:.75rem;}'
-    + '#eko7-modal .psn-eko-head .psn-title{flex:1;}'
-    + '#eko7-modal .psn-eko-head h3{margin:0;font-weight:700;}'
-    + '#eko7-modal .psn-eko-head p{margin:0;color:#a5f3fc;font-size:.875rem;}'
-    + '#eko7-modal .psn-eko-close{background:none;border:none;color:#fff;font-size:1.875rem;line-height:1;cursor:pointer;}'
-    + '#eko7-messages{height:24rem;padding:1rem;overflow-y:auto;background:#030712;display:flex;flex-direction:column;gap:.75rem;}'
-    + '#eko7-modal .psn-eko-foot{padding:1rem;border-top:1px solid #374151;display:flex;gap:.5rem;}'
-    + '#eko7-input{flex:1;background:#1f2937;color:#fff;border:none;border-radius:1rem;padding:.75rem 1.25rem;outline:none;}'
-    + '#eko7-modal .psn-eko-send{background:#06b6d4;color:#fff;border:none;padding:0 2rem;border-radius:1rem;font-weight:500;cursor:pointer;}'
-    + '#eko7-modal .psn-eko-send:hover{background:#22d3ee;}';
+  // Current page key, e.g. "experiences" for /experiences or /experiences.html; "" for home.
+  var cur = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').split('/').filter(Boolean).pop() || '';
+  if (location.pathname.indexOf('/templates/') !== -1) cur = 'stories';
+  if (location.pathname.indexOf('/play/') !== -1) cur = 'stories';
 
-  var EKO_MODAL = ''
-    + '<div id="eko7-modal" class="hidden">'
-    + '  <div class="psn-eko-box">'
-    + '    <div class="psn-eko-head">'
-    + '      <span class="psn-emoji">🪐</span>'
-    + '      <div class="psn-title"><h3>Eko7 · Live Transmission</h3><p>Cosmic Guide · Always listening</p></div>'
-    + '      <button type="button" onclick="closeEko7Chat()" class="psn-eko-close">×</button>'
-    + '    </div>'
-    + '    <div id="eko7-messages"></div>'
-    + '    <div class="psn-eko-foot">'
-    + '      <input id="eko7-input" type="text" placeholder="Send a signal to Eko7..." />'
-    + '      <button type="button" onclick="sendToEko7()" class="psn-eko-send">Send</button>'
-    + '    </div>'
-    + '  </div>'
-    + '</div>';
+  // Make sure the shared stylesheet is present (new pages link it in <head>; legacy pages get it here).
+  if (!document.querySelector('link[href*="css/site.css"]')) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = ROOT + 'css/site.css?v=4';
+    document.head.appendChild(l);
+  }
 
-  function linkAttrs(link) {
+  function a(link, extra, closeMenu) {
+    var href = ROOT + link.path;
     var cls = [];
-    if (link.file === current) cls.push('psn-active');
-    if (link.featured) cls.push('psn-featured');
-    var href = ROOT + link.file;
-    return { href: href, cls: cls.length ? ' class="' + cls.join(' ') + '"' : '' };
+    if (link.path === cur) cls.push('psn-active');
+    if (extra) cls.push(extra);
+    return '<a href="' + href + '"' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + (closeMenu ? ' data-psn="menu"' : '') + '>' + link.label + '</a>';
   }
 
   function buildNav() {
-    var desktop = '';
-    var mobile = '';
+    var desktop = '', mobile = '';
     LINKS.forEach(function (link) {
-      var a = linkAttrs(link);
-      desktop += '<a href="' + a.href + '"' + a.cls + '>' + link.label + '</a>';
-      mobile += '<a href="' + a.href + '" onclick="psnToggleMobileMenu()"' + a.cls + '>' + link.label + '</a>';
+      desktop += a(link);
+      mobile += a(link, '', true);
     });
-
-    var contactHref = onIndex ? '#contact' : ROOT + 'index.html#contact';
-    desktop += '<a href="' + contactHref + '">Contact</a>';
-    mobile += '<a href="' + contactHref + '" onclick="psnToggleMobileMenu()">Contact</a>';
-
-    desktop += '<button type="button" onclick="openEko7Chat()" class="psn-eko">Chat with Eko7</button>';
-    mobile += '<button type="button" onclick="openEko7Chat(); psnToggleMobileMenu();" class="psn-eko">Chat with Eko7</button>';
-
-    return '<nav id="navbar" class="psn-nav">'
-      + '  <div class="psn-inner">'
-      + '    <a href="' + ROOT + 'index.html" class="psn-brand">'
-      + '      <img src="' + ROOT + 'assets/profile-dark-800.png" alt="" />'
-      + '      <span>Psykter\'s Space</span>'
-      + '    </a>'
-      + '    <div class="psn-links">' + desktop + '</div>'
-      + '    <button type="button" onclick="psnToggleMobileMenu()" class="psn-burger" aria-label="Menu">☰</button>'
-      + '  </div>'
-      + '  <div id="mobile-menu" class="psn-mobile">'
-      + '    <div class="psn-m-inner">' + mobile + '</div>'
-      + '  </div>'
+    desktop += a(CTA, 'psn-cta');
+    mobile += a(CTA, 'psn-cta', true);
+    return '<nav id="navbar" class="psn-nav" aria-label="Main">'
+      + '<div class="psn-inner">'
+      + '<a href="' + ROOT + '" class="psn-brand"><img src="' + ROOT + 'assets/profile-dark-800.png" alt="" /><span>Psykter\'s Space</span></a>'
+      + '<div class="psn-links">' + desktop + '</div>'
+      + '<button type="button" data-psn="menu" class="psn-burger" aria-label="Menu" aria-controls="mobile-menu">☰</button>'
+      + '</div>'
+      + '<div id="mobile-menu" class="psn-mobile"><div class="psn-m-inner">' + mobile + '</div></div>'
       + '</nav>';
   }
 
-  // Mobile menu toggle (namespaced so stale per-page toggleMobileMenu
-  // definitions cannot override it).
+  function buildFooter() {
+    return '<footer class="psn-footer">'
+      + '<div class="psn-f-inner">'
+      + '<div><div class="psn-f-brand">Psykter\'s Space</div>'
+      + '<p>From the cosmos to your imagination. A quiet corner of the internet for people who look up, and for what looks back.</p>'
+      + '<p>Contact: <a class="psn-inline" href="mailto:findme@psykter.net">findme@psykter.net</a></p></div>'
+      + '<div><h4>Explore</h4>' + a(LINKS[1]) + a(LINKS[2]) + a(LINKS[3]) + a(LINKS[4]) + a(LINKS[5]) + '</div>'
+      + '<div><h4>Community</h4><a href="' + ROOT + 'share">Share your experience</a><a href="' + ROOT + 'guidelines">Community guidelines</a><a href="' + ROOT + 'privacy">Privacy</a><a href="' + ROOT + 'terms">Terms of use</a></div>'
+      + '<div><h4>Follow</h4><a href="' + YT + '" target="_blank" rel="noopener">YouTube · PSYKTER\'S SPACE</a><a href="' + X + '" target="_blank" rel="noopener">X · @AlienPsykter</a></div>'
+      + '</div>'
+      + '<div class="psn-f-base">© Psykter\'s Space. Accounts shared by community members are personal, unverified accounts, not facts or endorsements. 18+ only.</div>'
+      + '</footer>';
+  }
+
   window.psnToggleMobileMenu = function () {
     var menu = document.getElementById('mobile-menu');
     if (menu) menu.classList.toggle('psn-open');
   };
 
-  // Ensure the Eko7 chat exists on pages that do not ship it:
-  // inject the modal markup and lazy-load the shared chat script.
+  var EKO_MODAL = ''
+    + '<div id="eko7-modal" role="dialog" aria-label="Eko7 chat"><div class="eko-box">'
+    + '<div class="eko-head"><span class="eko-emoji">🪐</span><div class="eko-title"><h3>Eko7 · Live Transmission</h3><p>Cosmic guide · Always listening</p></div>'
+    + '<button type="button" class="eko-close" aria-label="Close" data-psn="eko-close">×</button></div>'
+    + '<div id="eko7-messages"></div>'
+    + '<div class="eko-foot"><input id="eko7-input" type="text" maxlength="300" placeholder="Send a signal to Eko7..." />'
+    + '<button type="button" class="eko-send" data-psn="eko-send">Send</button></div>'
+    + '</div></div>'
+    + '<button type="button" id="eko7-launch" data-psn="eko-open">🪐 Eko7</button>';
+
   function ensureEko7() {
-    if (!document.getElementById('eko7-modal')) {
-      document.body.insertAdjacentHTML('beforeend', EKO_MODAL);
-      var input = document.getElementById('eko7-input');
-      if (input) {
-        input.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' && typeof window.sendToEko7 === 'function') window.sendToEko7();
-        });
-      }
+    // Legacy pages ship an older Tailwind-styled modal; replace it with the shared one.
+    var old = document.getElementById('eko7-modal');
+    if (old) old.remove();
+    var oldLaunch = document.getElementById('eko7-launch');
+    if (oldLaunch) oldLaunch.remove();
+    document.body.insertAdjacentHTML('beforeend', EKO_MODAL);
+    var input = document.getElementById('eko7-input');
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && typeof window.sendToEko7 === 'function') window.sendToEko7();
+    });
+    document.getElementById('eko7-modal').addEventListener('click', function (e) {
+      if (e.target.id === 'eko7-modal') window.closeEko7Chat && window.closeEko7Chat();
+    });
+    if (typeof window.openEko7Chat !== 'function') {
+      var s = document.createElement('script');
+      s.src = ROOT + 'js/eko7-chat.js?v=4';
+      document.body.appendChild(s);
     }
-    if (typeof window.openEko7Chat === 'function') return;
-    var s = document.createElement('script');
-    s.src = ROOT + 'js/eko7-chat.js';
-    document.body.appendChild(s);
   }
 
-  var style = document.createElement('style');
-  style.textContent = CSS;
-  document.head.appendChild(style);
+  // One delegated click handler (no inline onclick attributes, so a strict CSP works).
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-psn]');
+    if (!t) return;
+    var k = t.getAttribute('data-psn');
+    if (k === 'menu') window.psnToggleMobileMenu();
+    else if (k === 'eko-open' && window.openEko7Chat) window.openEko7Chat();
+    else if (k === 'eko-close' && window.closeEko7Chat) window.closeEko7Chat();
+    else if (k === 'eko-send' && window.sendToEko7) window.sendToEko7();
+  });
 
-  document.body.insertAdjacentHTML('afterbegin', buildNav());
-  // Wait for the DOM so page-provided Eko7 markup/scripts are detected first.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', ensureEko7);
-  } else {
+  function ready() {
+    // Footer: only if the page does not already ship its own <footer>.
+    if (!document.querySelector('footer')) document.body.insertAdjacentHTML('beforeend', buildFooter());
     ensureEko7();
   }
+
+  document.body.insertAdjacentHTML('afterbegin', buildNav());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
 })();
