@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development (wrangler pages dev). .dev.vars is git-ignored.
+# Cloudflare's published Turnstile TEST keys: always pass / always render.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Use any long random string locally (openssl rand -hex 32). Production value must be different & secret.
+HASH_SALT=local-dev-only-change-me
+# LOCAL ONLY: lets you open /admin without Cloudflare Access. Never set this in production.
+ADMIN_DEV_BYPASS=1
+SITE_ORIGIN=http://localhost:8788

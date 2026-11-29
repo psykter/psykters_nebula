@@ -266,3 +266,26 @@ Your Psykters Nebula website is now:
 5. **Consider additional features** (forms, e-commerce, etc.)
 
 Good luck with your deployment! 🌌
+
+
+---
+
+## Community features (Functions + D1) - added in the 2026 redesign
+
+The site is still deployed from the repo root with **no build command**. What is new:
+
+- `functions/` is compiled automatically by Cloudflare Pages (Git integration) into Pages Functions.
+- `_routes.json` limits Function invocations to `/api/*` and `/admin*`, so static pages stay free/unlimited.
+- `wrangler.toml` declares the `DB` (D1) binding. When a `wrangler.toml` with `pages_build_output_dir`
+  exists, the **dashboard settings for variables/bindings are managed from the file**, so copy the real
+  D1 `database_id`, Turnstile site key and Access values into it (none are secrets), and add the two
+  **secrets** (`TURNSTILE_SECRET_KEY`, `HASH_SALT`) in the dashboard.
+- One-time Cloudflare setup (D1, Turnstile, Access, secrets) is documented step by step in
+  `docs/COMMUNITY_PLAN.md`.
+
+## Go-live notes (2026-11)
+
+- **Config source of truth:** `wrangler.toml` (has `pages_build_output_dir`) now defines the D1 binding and plain variables for production and preview. Edit them in the file, not the dashboard.
+- **Secrets** (dashboard or `npx wrangler pages secret put NAME --project-name psykters-nebula`, add `--env preview` for previews): `TURNSTILE_SECRET_KEY`, `HASH_SALT` (set), and later `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD`. Until both Access secrets exist, `/admin` and `/api/admin/*` return 503 (closed). Secret changes need a new deployment to take effect.
+- **www -> apex:** `functions/_middleware.js` answers `www.psykter.net` with a 301 to `psykter.net` (path and query kept). It only runs if `www.psykter.net` is attached to this Pages project as a custom domain (Pages > psykters-nebula > Custom domains) and its DNS `www` record is a proxied CNAME to `psykters-nebula.pages.dev`. `_routes.json` sends all pages through Functions except static asset folders.
+- **Tests:** `node scripts/test-www.mjs` (middleware), `node scripts/test-api.mjs`, `node scripts/test-purge.mjs`, `node scripts/test-access.mjs`.

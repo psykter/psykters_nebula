@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moderation · Psykter's Space</title>
+  <meta name="description" content="Moderation queue (private)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:site_name" content="Psykter's Space" />
+  <meta property="og:title" content="Moderation · Psykter's Space" />
+  <meta property="og:description" content="Moderation queue (private)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psykter.net/admin/" />
+  <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moderation · Psykter's Space" />
+  <meta name="twitter:description" content="Moderation queue (private)." />
+  <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="/assets/profile-dark-800.png" />
+  <link rel="stylesheet" href="/css/site.css?v=5" />
+</head>
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="/js/navbar.js?v=5"></script>
+
+<main class="wrap mid page-top">
+  <p class="eyebrow">Private · Cloudflare Access</p>
+  <h1 class="title">Moderation</h1>
+  <p class="muted">Signed in as <span id="who">…</span>. Everything on this page is private. Never paste contact emails anywhere public.</p>
+  <div class="admin-tabs" id="tabs" role="tablist">
+    <button class="chip active" data-tab="pending">Pending <span id="n-pending"></span></button>
+    <button class="chip" data-tab="flagged">Flagged <span id="n-flagged"></span></button>
+    <button class="chip" data-tab="reports">Open reports</button>
+    <button class="chip" data-tab="approved">Approved <span id="n-approved"></span></button>
+    <button class="chip" data-tab="rejected">Declined <span id="n-rejected"></span></button>
+  </div>
+  <div id="msg" class="notice" hidden></div>
+  <div class="grid" id="items"></div>
+</main>
+<script src="/js/community.js?v=5"></script>
+<script src="/js/admin.js?v=5"></script>
+</body>
+</html>

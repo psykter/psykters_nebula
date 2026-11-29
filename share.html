@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Share your experience · Psykter's Space</title>
+  <meta name="description" content="Share what you saw in the sky. Anonymous by default, reviewed by a person before anything is published, locations blurred." />
+  <meta property="og:site_name" content="Psykter's Space" />
+  <meta property="og:title" content="Share your experience · Psykter's Space" />
+  <meta property="og:description" content="Share what you saw in the sky. Anonymous by default, reviewed by a person before anything is published, locations blurred." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psykter.net/share" />
+  <meta property="og:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Share your experience · Psykter's Space" />
+  <meta name="twitter:description" content="Share what you saw in the sky. Anonymous by default, reviewed by a person before anything is published, locations blurred." />
+  <meta name="twitter:image" content="https://psykter.net/assets/banner-2560x1440.jpg" />
+  <meta name="theme-color" content="#04050d" />
+  <link rel="icon" href="assets/profile-dark-800.png" />
+  <link rel="stylesheet" href="css/site.css?v=5" />
+</head>
+<body class="psn">
+<div class="psn-sky" aria-hidden="true"></div>
+<script src="js/navbar.js?v=5"></script>
+
+<main class="wrap mid page-top">
+  <p class="eyebrow">Community</p>
+  <h1 class="title">Share your experience</h1>
+  <p class="lead share-lead">Lights, craft, encounters, or something you can't name. Tell it your way. A person will read it before it is published.</p>
+
+  <div id="thanks" class="card thanks" hidden>
+    <h2 class="sec-title">Thank you. It's in the queue.</h2>
+    <p class="muted">A person will read your account before it is published. That can take a few days. If it's approved, it appears in the <a href="/experiences">archive</a>.</p>
+    <div class="notice codebox">
+      <strong>Save your private delete code. It is shown only once.</strong>
+      <p class="code" id="delete-code" aria-live="polite"></p>
+      <p>Anyone with this code can delete your post at <a href="/delete">psykter.net/delete</a>. We store only a scrambled (hashed) copy, so we can't show it to you again or look it up. If you lose it, email <a href="mailto:findme@psykter.net">findme@psykter.net</a> with your post's title and we'll remove it.</p>
+      <button type="button" class="btn ghost small" id="copy-code">Copy code</button>
+    </div>
+    <div class="btn-row"><a class="btn primary" href="/experiences">Read community accounts</a><a class="btn ghost" href="/">Back home</a></div>
+  </div>
+
+  <div id="status" class="notice" role="alert" hidden></div>
+
+  <form id="share-form" class="form card" novalidate>
+    <div class="notice info"><strong>Privacy first.</strong> You don't need an account or an email. Please don't include names, phone numbers, emails or street addresses of anyone, including yourself. Read the <a href="/guidelines">community guidelines</a>.</div>
+
+    <div class="field">
+      <label for="title">Title</label>
+      <input class="input" id="title" name="title" maxlength="120" required placeholder="e.g. Three amber lights over the lake" />
+      <div class="counter" id="title-count"></div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="cat-label">What best describes it?</span>
+      <div class="cats" role="radiogroup" aria-labelledby="cat-label">
+        <label class="cat-opt"><input type="radio" name="category" value="lights" required /><span>Lights</span></label>
+        <label class="cat-opt"><input type="radio" name="category" value="craft" /><span>Craft</span></label>
+        <label class="cat-opt"><input type="radio" name="category" value="encounter" /><span>Encounter</span></label>
+        <label class="cat-opt"><input type="radio" name="category" value="other" /><span>Other</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="story">Your story</label>
+      <textarea class="textarea" id="story" name="story" maxlength="5000" required placeholder="What did you see? What was the sky like? How long did it last? How did it behave? What did you do?"></textarea>
+      <div class="counter" id="story-count"></div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="eventDate">When was it? <span class="opt">(optional)</span></label>
+        <input class="input" id="eventDate" name="eventDate" type="date" min="1900-01-01" />
+        <span class="hint">An approximate date is fine.</span>
+      </div>
+      <div class="field">
+        <label for="locationLabel">Roughly where? <span class="opt">(optional)</span></label>
+        <input class="input" id="locationLabel" name="locationLabel" maxlength="80" placeholder="City or region (no street address)" autocomplete="off" />
+        <span class="hint">City level only. Street addresses are rejected.</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <button type="button" class="btn ghost small locbtn" id="geo-btn">📍 Use my approximate location</button>
+      <span class="hint" id="geo-note">Optional. Rounded to about 25 km on your device before it is sent. Your exact position is never stored.</span>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="displayName">Handle <span class="opt">(optional)</span></label>
+        <input class="input" id="displayName" name="displayName" maxlength="40" placeholder="Leave blank to post as Anonymous" autocomplete="off" />
+        <span class="hint">Shown publicly if approved. Pick something that isn't your real name.</span>
+      </div>
+      <div class="field">
+        <label for="contactEmail">Private contact email <span class="opt">(optional)</span></label>
+        <input class="input" id="contactEmail" name="contactEmail" type="email" maxlength="254" placeholder="Only if you'd like us to follow up" autocomplete="email" />
+        <span class="hint">Never published or shared. Only moderators can see it.</span>
+      </div>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+    <div class="field consents">
+      <label class="check"><input type="checkbox" name="confirm18" required /><span>I am <strong>18 or older</strong>.</span></label>
+      <label class="check"><input type="checkbox" name="agreeGuidelines" required /><span>I have read and agree to the <a href="/guidelines" target="_blank" rel="noopener">community guidelines</a>, <a href="/terms" target="_blank" rel="noopener">terms</a> and <a href="/privacy" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+      <label class="check"><input type="checkbox" name="agreePublic" required /><span>I understand that if my account is approved it will be <strong>public</strong> on psykter.net, and that this is my own experience to share.</span></label>
+    </div>
+
+    <div id="turnstile"></div>
+
+    <div class="btn-row"><button type="submit" class="btn primary" id="submit">Send for review</button></div>
+    <p class="hint">Nothing is published until a person has read it. You'll get a private delete code after sending, and can also ask for removal any time at <a href="mailto:findme@psykter.net">findme@psykter.net</a>.</p>
+  </form>
+</main>
+<script src="js/community.js?v=5"></script>
+<script src="js/share.js?v=5"></script>
+</body>
+</html>

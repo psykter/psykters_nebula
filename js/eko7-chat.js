@@ -1,74 +1,66 @@
-// Eko7 Chat System - Shared across all pages
-// Chat functions
+// Eko7 Chat — shared across all pages. Self-contained: needs css/site.css (injected by js/navbar.js).
+// Messages are built with textContent, never innerHTML, so nothing typed or fetched can inject markup.
+
+function eko7Box() { return document.getElementById('eko7-messages'); }
+
+function eko7Add(kind, text, opts) {
+  var box = eko7Box();
+  if (!box) return null;
+  var el = document.createElement('div');
+  el.className = 'eko-msg ' + (kind === 'user' ? 'eko-user' : 'eko-bot');
+  if (opts && opts.dots) {
+    el.className += ' eko-dots';
+    el.innerHTML = '<span></span><span></span><span></span>'; // static markup, no user data
+  } else {
+    el.textContent = text;
+  }
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  return el;
+}
+
 function openEko7Chat() {
-  document.getElementById('eko7-modal').classList.remove('hidden');
-  document.getElementById('eko7-messages').innerHTML = `
-      <div class="eko7-message bg-gray-800 p-4 rounded-2xl max-w-[80%]">
-        *Eko7's holographic form flickers to life*<br>
-        Greetings, traveler! What cosmic signal shall we send today?
-      </div>`;
+  var m = document.getElementById('eko7-modal');
+  if (!m) return;
+  m.classList.add('psn-open');
+  var box = eko7Box();
+  if (box && !box.childElementCount) {
+    eko7Add('bot', "*Eko7's holographic form flickers to life*\nGreetings, traveler. What signal shall we send today?");
+  }
+  var input = document.getElementById('eko7-input');
+  if (input) input.focus();
 }
 
 function closeEko7Chat() {
-  document.getElementById('eko7-modal').classList.add('hidden');
+  var m = document.getElementById('eko7-modal');
+  if (m) m.classList.remove('psn-open');
 }
 
+var EKO7_FALLBACKS = [
+  "Interesting signal... I'm decoding it now.",
+  "*Beeps excitedly* Now that's a transmission worth receiving.",
+  "Fascinating. This one goes straight into the archive.",
+  "You're speaking my language, traveler. What else is on your mind?",
+  "Your transmission resonates. Let me consult the archives."
+];
+
 async function sendToEko7() {
-  const input = document.getElementById('eko7-input');
-  const message = input.value.trim();
+  var input = document.getElementById('eko7-input');
+  var message = input.value.trim().slice(0, 300);
   if (!message) return;
-
-  const messagesContainer = document.getElementById('eko7-messages');
-
-  // Show user message
-  messagesContainer.innerHTML += `<div class="ml-auto bg-cyan-600 text-white p-4 rounded-2xl max-w-[80%]">${message}</div>`;
-  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  eko7Add('user', message);
   input.value = '';
-
-  // Show typing indicator
-  messagesContainer.innerHTML += `<div class="mr-auto bg-gray-700 p-4 rounded-2xl max-w-[80%]">
-    <span class="inline-flex items-center gap-1">
-      <span class="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
-      <span class="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
-      <span class="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
-    </span>
-  </div>`;
-  messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
+  var typing = eko7Add('bot', '', { dots: true });
   try {
-    // First try to get Google search results
-    const searchResponse = await searchGoogle(message);
-    
-    if (searchResponse && searchResponse.results && searchResponse.results.length > 0) {
-      // Format search results into a cosmic response
-      const searchResult = searchResponse.results[0];
-      const cosmicResponse = formatSearchResponse(searchResult, message);
-      
-      // Remove typing indicator and show response
-      messagesContainer.lastElementChild.remove();
-      messagesContainer.innerHTML += `<div class="mr-auto bg-gray-700 p-4 rounded-2xl max-w-[80%]">${cosmicResponse}</div>`;
-    } else {
-      // Fallback to mock responses if no search results
-      throw new Error('No search results');
-    }
-  } catch (error) {
-    // Fallback to mock responses
-    const replies = [
-      "Interesting signal... I'm decoding it now!",
-      "*Beeps excitedly* Now that's a transmission worth receiving!",
-      "Fascinating! This one goes straight into the nebula archive.",
-      "You're speaking my language, traveler. What else is on your mind?",
-      "I'm processing your cosmic query... The stars are aligning with your question.",
-      "Your transmission resonates with the universal frequency. Let me consult the cosmic archives."
-    ];
-    const randomReply = replies[Math.floor(Math.random() * replies.length)];
-    
-    // Remove typing indicator and show fallback response
-    messagesContainer.lastElementChild.remove();
-    messagesContainer.innerHTML += `<div class="mr-auto bg-gray-700 p-4 rounded-2xl max-w-[80%]">${randomReply}</div>`;
+    var res = await searchGoogle(message);
+    if (!res || !res.results || !res.results.length) throw new Error('No search results');
+    var text = formatSearchResponse(res.results[0], message);
+    typing.remove();
+    eko7Add('bot', text);
+  } catch (e) {
+    typing.remove();
+    eko7Add('bot', EKO7_FALLBACKS[Math.floor(Math.random() * EKO7_FALLBACKS.length)]);
   }
-  
-  messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
 // Enhanced search with Wikipedia API + knowledge base
@@ -241,47 +233,17 @@ function getBasicKnowledge(query) {
   return null;
 }
 
-// Format search results into Eko7's cosmic voice
+// Format search results into Eko7's voice (plain text).
 function formatSearchResponse(result, originalQuery) {
-  const cosmicPrefixes = [
-    "*Accessing cosmic archives...*",
-    "*Cross-referencing with universal database...*",
-    "*Consulting the stellar networks...*",
-    "*Tuning into the cosmic frequency...*"
-  ];
-
-  const cosmicSuffixes = [
-    "The stars have spoken on this matter.",
-    "This knowledge resonates across dimensions.",
-    "The universe provides this insight.",
-    "Cosmic intelligence has processed your query."
-  ];
-
-  const prefix = cosmicPrefixes[Math.floor(Math.random() * cosmicPrefixes.length)];
-  const suffix = cosmicSuffixes[Math.floor(Math.random() * cosmicSuffixes.length)];
-
-  return `${prefix}<br><br>
-    <strong>Cosmic Transmission:</strong><br>
-    ${result.snippet}<br><br>
-    <em>${suffix}</em><br>
-    <small class="text-gray-400">Source: ${new URL(result.link).hostname}</small>`;
+  var prefixes = ["*Accessing the archives...*", "*Cross-referencing...*", "*Tuning into the frequency...*"];
+  var suffixes = ["The stars have spoken on this matter.", "The universe provides this insight.", "Cosmic intelligence has processed your query."];
+  var p = prefixes[Math.floor(Math.random() * prefixes.length)];
+  var s = suffixes[Math.floor(Math.random() * suffixes.length)];
+  var source = '';
+  try { source = new URL(result.link, location.href).hostname; } catch (e) {}
+  return p + '\n\n' + result.snippet + '\n\n' + s + (source ? '\nSource: ' + source : '');
 }
 
-// Allow pressing Escape in chat
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeEko7Chat();
-});
-
-// Initialize when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  // Add Enter key support for chat input
-  const chatInput = document.getElementById('eko7-input');
-  if (chatInput) {
-    chatInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendToEko7();
-      }
-    });
-  }
 });
